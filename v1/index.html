@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YiMu · Direct your avatar in real time</title>
+<meta name="description" content="Explore YiMu v1, a streaming model for interactive avatars. Watch how a text cue changes speech, gestures, objects, and scenes while audio and video play together.">
+<meta name="theme-color" content="#f6f6fb">
+<meta property="og:title" content="YiMu · Direct your avatar in real time">
+<meta property="og:description" content="Meet YiMu v1 through the film, an illustrated guide to the methods and results, eight features, a gallery of talking avatars and a live demo.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="YiMu">
+<meta property="og:image" content="https://yimu-vidgen.github.io/v1/assets/img/yimu-share.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="YiMu · Direct your avatar in real time">
+<link rel="icon" type="image/png" href="assets/img/yimu-icon.png">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/film/cover.webp" as="image" fetchpriority="high">
+<script>
+if(!location.hash&&"scrollRestoration" in history)history.scrollRestoration="manual";
+try{const p=new URLSearchParams(location.search),d=document.documentElement
+for(const [k,options] of [['theme',['dark','light']],['lang',['en','zh']]]){const v=p.get(k)||localStorage.getItem('yimu-'+k)||localStorage.getItem('sm-'+k)
+if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
+</script>
+<link rel="stylesheet" href="site.css?v=guide2">
+<link rel="stylesheet" href="guide.css?v=guide2">
+<script src="scenes.js" defer></script><script src="guide.js?v=guide2" defer></script><script src="app.js?v=guide2" defer></script>
+<noscript><style>#filmControls,#sound{display:none!important}</style></noscript>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" stroke-linejoin="round" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m-10 10H4v-6M20 4l-6 6M4 20l6-6"/></symbol>
+<symbol id="listen" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-15v18m5-14v10m5-7v4" stroke-linecap="round" stroke-width="2"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="night" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></symbol>
+<symbol id="fullscreen" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="restore" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 5.5h13M8 12h13M8 18.5h13M3 5.5h.5M3 12h.5M3 18.5h.5"/></symbol>
+</svg>
+<header id="bar">
+ <div class="wrap barin">
+  <a href="#film" class="brand"><span class="srOnly">YiMu</span></a>
+  <nav id="nav" aria-label="Sections">
+   <a href="#film" class="active" data-zh="短片">Film</a>
+   <a href="#overview" data-zh="介绍">Overview</a>
+   <a href="#features" data-zh="功能">Features</a>
+   <a href="#gallery" data-zh="案例">Gallery</a>
+   <a href="#demo" data-zh="实录">Demo</a>
+  </nav>
+  <div class="tools">
+   <button id="sound" class="audioSwitch" aria-controls="feature" aria-pressed="false"><svg><use href="#silent"/></svg><span>Unmute</span></button>
+   <button class="circle burger" aria-expanded="false" aria-controls="nav" aria-label="Menu / 导航"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+   <button class="circle" id="theme" aria-label="Light or dark theme / 切换明暗主题"><svg class="day"><use href="#sun"/></svg><svg class="night"><use href="#night"/></svg></button>
+   <button id="language" aria-label="Switch language / 切换语言"><span>EN</span><span>中文</span></button>
+   <div class="resources">
+    <a href="https://github.com/YiMu-VidGen/YiMu" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    <a href="https://arxiv.org/abs/2612.45409" target="_blank" rel="noopener"><span data-zh="技术报告">Technical Report</span> <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    <a href="https://huggingface.co/YiMu-VidGen/YiMu-v1" target="_blank" rel="noopener">Hugging Face <svg aria-hidden="true"><use href="#arr"/></svg></a>
+   </div>
+  </div>
+ </div>
+ <div id="readProgress" aria-hidden="true"></div>
+</header>
+<main>
+<section id="film" aria-label="YiMu">
+ <h1 class="srOnly" data-zh="YiMu · 实时交互数字人">YiMu · Direct your avatar in real time</h1>
+ <div id="screen">
+  <canvas id="aura" width="48" height="27" aria-hidden="true"></canvas>
+  <div class="filmIntro">
+   <div class="eyebrow"><i></i><span data-zh="01　/　项目短片">01　/　The film</span></div>
+   <p data-zh="用一句话，<br><em>实时</em>指挥数字人。">Direct your avatar<br> in <em>real time.</em></p>
+  </div>
+  <div class="frame">
+   <video id="feature" autoplay loop muted playsinline preload="auto" controls poster="assets/film/cover.webp" data-master="YiMu.mp4" aria-label="YiMu · Film">
+    <track label="English" kind="subtitles" srclang="en" src="assets/media/en.vtt">
+    <track label="中文" kind="subtitles" srclang="zh" src="assets/media/zh.vtt">
+   </video>
+   <canvas id="filmStill" hidden aria-hidden="true"></canvas>
+   <span id="filmStatus" role="status" hidden></span>
+  </div>
+  <div id="filmControls" role="group" aria-label="Film controls / 短片播放控制">
+   <div class="nowPlaying">
+    <span id="chapterCount"></span><strong id="chapterName"></strong>
+    <button class="prev" id="previousChapter" aria-label="Previous chapter / 上一章"><svg><use href="#next"/></svg></button>
+    <button id="nextChapter" aria-label="Next chapter / 下一章"><svg><use href="#next"/></svg></button>
+   </div>
+   <div class="transport">
+    <button class="tool" id="motion" aria-label="Pause / 暂停"><svg><use href="#pause"/></svg></button>
+    <button class="tool" id="volume" aria-label="Unmute / 开启原声"><svg><use href="#silent"/></svg></button>
+    <span id="elapsed">0:00</span>
+    <div class="scrub">
+     <div class="track"><div id="watched"></div><div id="ticks" aria-hidden="true"></div></div>
+     <input type="range" min="0" max="77" step="0.05" value="0" id="seek" aria-label="Seek / 播放进度">
+    </div>
+    <span id="total">1:17</span>
+    <div class="chapterMenu">
+     <button id="chaptersToggle" aria-expanded="false" aria-controls="chaptersPopup"><svg><use href="#list"/></svg><span data-zh="章节">Chapters</span></button>
+     <div id="chaptersPopup" hidden>
+      <div id="markers"></div>
+     </div>
+    </div>
+    <div class="qualityMenu">
+     <button id="qualityToggle" aria-controls="qualityPopup" aria-expanded="false"><span>720p</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg></button>
+     <div id="qualityPopup" role="group" aria-labelledby="qualityTitle" hidden>
+      <div id="qualityTitle" data-zh="画质">Video quality</div>
+      <button data-quality="original"><b>1080p</b><span data-zh="原画">Original</span><small>710 MB</small></button>
+      <button data-quality="1080p"><b>1080p</b><span data-zh="网页版">Web</span><small>50 MB</small></button>
+      <button data-quality="720p"><b>720p</b><span data-zh="默认">Default</span><small>25 MB</small></button>
+      <button data-quality="480p"><b>480p</b><span data-zh="省流">Data saver</span><small>10 MB</small></button>
+     </div>
+    </div>
+    <button id="cc" class="tool" aria-pressed="false" aria-label="Subtitles / 字幕"><span>CC</span></button>
+    <button id="wide" class="tool" aria-label="Full screen / 全屏"><svg><use href="#fullscreen"/></svg></button>
+   </div>
+  </div>
+  <a class="filmDown" href="#overview"><span data-zh="了解 YiMu">Meet YiMu</span><svg><use href="#next"/></svg></a>
+ </div>
+</section>
+<section id="overview" class="chapter" aria-labelledby="overviewTitle">
+ <div class="overviewCover">
+ <div class="overviewBody">
+  <div class="overviewIntro">
+   <div class="eyebrow"><i></i><span data-zh="02　/　工作介绍">02　/　Overview</span></div>
+   <h2 id="overviewTitle" data-zh="边对话，<br><em>边指挥数字人。</em>">Direct the scene<br><em>as it unfolds.</em></h2>
+   <p data-zh="对话随时可能改变方向。给 YiMu v1 一张参考图和一段声音样本，就能在视频生成时，用文字指定下一句台词、下一个动作，甚至改变周围的场景。">Live conversations rarely follow a script. Give YiMu v1 an image and a voice sample, then use text to direct the avatar’s speech, movements and surroundings as the video plays.</p>
+  </div>
+  <figure class="overviewExample">
+   <div class="takeFrame">
+    <video id="take" muted loop playsinline preload="none" aria-label="A jacket changes color in the rain / 雨中外套变色"></video>
+    <div class="takeControls">
+     <button id="takeMotion" aria-controls="take" aria-label="Play / 播放"><svg><use href="#play"/></svg></button>
+     <button id="takeSound" aria-controls="take" aria-label="Unmute / 开启原声"><svg><use href="#silent"/></svg></button>
+    </div>
+   </div>
+   <figcaption id="takeCues" class="cueList" aria-label="Scene timeline / 场景时间轴"></figcaption>
+  </figure>
+  <div class="overviewMethod">
+   <h3 data-zh="生成方法">How it works</h3>
+   <p data-zh="我们将 MiniMax-H3 改造为流式模型。YiMu 根据最新指令和前面的音画内容，每次同步生成 17 帧画面和对应音频。经过蒸馏，每段只需四步去噪。">We adapted MiniMax-H3 for streaming. YiMu generates speech and video together in 17-frame chunks, using the latest instruction and recent output. Distillation reduces the process to four denoising steps per chunk.</p>
+  </div>
+ </div>
+ <div class="overviewResults">
+  <div class="resultGroup">
+   <h3 data-zh="实时生成">Real-time generation</h3>
+   <dl>
+    <div><dt data-zh="1344 × 768 视频帧率">Video at 1344 × 768</dt><dd>24 <span>fps</span></dd></div>
+    <div><dt data-zh="启动延迟（TTFT）">Startup latency (TTFT)</dt><dd>900 <span>ms</span></dd></div>
+   </dl>
+  </div>
+  <div class="resultGroup">
+   <h3 data-zh="50 个一分钟交互场景">50 one-minute scenarios</h3>
+   <dl>
+    <div><dt data-zh="平均音画偏移">Mean audio–video offset</dt><dd>14 <span>ms</span></dd></div>
+    <div><dt data-zh="指令遵循得分">Instruction following</dt><dd>78.98 <span>/ 100</span></dd></div>
+   </dl>
+  </div>
+ </div>
+ <div class="overviewLinks">
+   <a class="guideDown" href="#background"><span class="downArrow"><svg aria-hidden="true"><use href="#next"/></svg></span><span data-zh="下拉阅读技术报告解读">Read the illustrated guide</span></a>
+   <a class="guideCompare" href="#results">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16v-5M12 16V4M18 16V8" stroke-width="2"/></svg>
+    <span data-zh="查看六个模型的对比结果">Compare all six models</span>
+   </a>
+  </div>
+ </div>
+ <div class="reportGrid" id="guide">
+  <aside class="reportRail" role="navigation" aria-label="Technical report sections / 解读目录">
+   <div class="railDesktop">
+    <h3 data-zh="解读目录">In this guide</h3>
+    <div class="railList">
+     <a href="#background"><b>01</b><span data-zh="实时控制">Live control</span></a>
+     <a href="#data"><b>02</b><span data-zh="训练数据">Training data</span></a>
+     <a href="#method"><b>03</b><span data-zh="生成方法">Generation</span></a>
+     <a href="#speech"><b>04</b><span data-zh="流式语音">Speech</span></a>
+     <a href="#examples"><b>05</b><span data-zh="画面对比">Visual examples</span></a>
+     <a href="#results"><b>06</b><span data-zh="定量评测">Benchmark</span></a>
+     <a href="#study"><b>07</b><span data-zh="用户研究">Viewer study</span></a>
+    </div>
+    <a class="reportSource" href="https://arxiv.org/pdf/2612.45409" target="_blank" rel="noopener"><span data-zh="查看论文全文">Full report</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+   </div>
+   <div class="railPhone">
+    <select id="guideSelect" aria-label="Jump to section / 跳转到解读章节">
+<option value="background" data-zh="01　实时控制">01　Live control</option>
+<option value="data" data-zh="02　训练数据">02　Training data</option>
+<option value="method" data-zh="03　生成方法">03　Generation</option>
+<option value="speech" data-zh="04　流式语音">04　Speech</option>
+<option value="examples" data-zh="05　画面对比">05　Visual examples</option>
+<option value="results" data-zh="06　定量评测">06　Benchmark</option>
+<option value="study" data-zh="07　用户研究">07　Viewer study</option>
+    </select>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+    <a class="reportSource" href="https://arxiv.org/pdf/2612.45409" target="_blank" rel="noopener"><span data-zh="论文 PDF">PDF</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+   </div>
+  </aside>
+  <article class="paperBody" aria-label="A guide to the YiMu v1 technical report / YiMu v1 技术报告解读">
+<section id="background" class="guidePart" tabindex="-1" aria-labelledby="backgroundHeading">
+<div class="guideKicker"><b>01</b><span data-zh="实时控制">Live control</span></div>
+<h3 id="backgroundHeading" data-zh="对话在继续，<em>指令也在变。</em>">What if the instructions <em>change mid-scene?</em></h3>
+<p class="reportLead" data-zh="先让数字人把书推近一点，聊上几句，再让它把书推回原处。交谈期间，那本书得一直留在刚才的位置。这是我们用来检验动作效果能否跨轮次保持的一道测试题。">Ask an avatar to slide a book closer, answer a question, then put it back. During the conversation, the book needs to stay where the hand left it. This is one of the tests we use to see whether a model can carry an action across several turns.</p>
+<p data-zh="一次生成整段视频的模型需要预先知道剧本。YiMu v1 可以在生成途中接收新指令。参考图决定外观，参考音频提供音色，文字指定接下来的台词、动作或画面编辑。模型同步生成语音和视频。">A model that generates a whole clip at once has to wait for the script. YiMu v1 accepts new instructions as the scene unfolds. A reference image sets the appearance, a voice sample sets the timbre, and text specifies the next line, gesture or edit. The model generates speech and video together.</p>
+<figure class="paperFig" data-id="overview" >
+<a class="plate" href="assets/report/overview.webp" data-figure="1" aria-haspopup="dialog"><img src="assets/report/overview.webp" loading="lazy" decoding="async" fetchpriority="low" width="2250" height="1259" alt="YiMu v1 controls, including changes of voice and clothing, sitting down, lifting a cup, and a minute-long conversation across visual styles." data-alt-zh="YiMu v1 的音色切换、服饰编辑、落座、拿杯子、长程对话和多种画风示例。"></a>
+<figcaption><span class="figNumber" data-zh="图 1">Fig. 1</span><span data-zh="同一段视频里，数字人可以交谈、做动作、使用物品，画面也可以实时编辑。">A single stream can combine conversation, movement, object interaction and visual edits.</span><button type="button" class="figOpen" aria-haspopup="dialog" aria-label="Enlarge figure 1 / 放大图 1"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button></figcaption>
+</figure>
+</section>
+<section id="data" class="guidePart" tabindex="-1" aria-labelledby="dataHeading">
+<div class="guideKicker"><b>02</b><span data-zh="训练数据">Training data</span></div>
+<h3 id="dataHeading" data-zh="没有台词时，<em>角色在做什么？</em>">What happens <em>between the words?</em></h3>
+<p class="reportLead" data-zh="人听别人说话时，可能会点头、低头，或伸手去拿杯子。我们保留了这些没有台词的片段。遇到说话片段，会检查说话者是否在画面中、口型是否与声音一致。遇到画面编辑，则保留变化前后的镜头。">A listener can nod, glance down or reach for a cup without saying a word. We keep these silent reactions in the training data. For speech, we check that the speaker is visible and that their lips match the audio. For edits, we keep both sides of the change.</p>
+<figure class="paperFig" data-id="annotation" >
+<a class="plate" href="assets/report/annotation.webp" data-figure="3" aria-haspopup="dialog"><img src="assets/report/annotation.webp" loading="lazy" decoding="async" fetchpriority="low" width="2420" height="825" alt="Six seconds of labels. A woman listens, speaks while waving, lowers her hand as her cap changes color and listens again." data-alt-zh="六秒标注示例。角色先倾听，接着边说话边挥手，放下手时帽子变色，然后继续倾听。"></a>
+<figcaption><span class="figNumber" data-zh="图 3">Fig. 3</span><span data-zh="场景描述、说话状态、肢体动作和视觉编辑共用一条时间线。">The scene description, speaking state, physical action and visual edit share a timeline.</span><button type="button" class="figOpen" aria-haspopup="dialog" aria-label="Enlarge figure 3 / 放大图 3"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button></figcaption>
+</figure>
+<div class="timeNotes">
+ <div><b>0–2 s</b><p data-zh="她在倾听。画面已经交代了人物外观和周围环境。">She listens. Her face and the room already tell us how the shot begins.</p></div>
+ <div><b>2–4 s</b><p data-zh="她开始说话，同时举起手挥动。两条指令作用在同一段画面上。">She starts talking and waves. Both instructions apply to the same frames.</p></div>
+ <div><b>4–5 s</b><p data-zh="她放下手，帽子逐渐变红。变色有独立的起止时间。">Her hand comes down as the cap turns red. The edit has its own start and end.</p></div>
+</div>
+</section>
+<section id="method" class="guidePart" tabindex="-1" aria-labelledby="methodHeading">
+<div class="guideKicker"><b>03</b><span data-zh="生成方法">Generation</span></div>
+<h3 id="methodHeading" data-zh="如何生成<em>接下来的 17 帧？</em>">How YiMu generates <em>the next 17 frames.</em></h3>
+<p class="reportLead" data-zh="在每秒 24 帧的设置下，17 帧对应约 <strong>708 毫秒</strong>。每段开始时，YiMu 都可以接收新指令。同一段里，声音和画面互相参考。跨段时，模型能回看已经生成的内容。">At 24 frames per second, a chunk of 17 frames lasts about <strong>708 ms</strong>. At each boundary, YiMu can take a new instruction. Within that interval, the voice and the picture inform each other. Across intervals, the model can look back at what it has already generated.</p>
+<div class="methodRead">
+<figure class="paperFig" data-id="method" >
+<a class="plate" href="assets/report/method.webp" data-figure="4" aria-haspopup="dialog"><img src="assets/report/method.webp" loading="lazy" decoding="async" fetchpriority="low" width="2730" height="1445" alt="The attention mask for adapting MiniMax-H3, four joint denoising steps and windowed supervision of long audiovisual rollouts." data-alt-zh="左侧为 MiniMax-H3 因果训练的注意力掩码，右上为四步联合去噪，右下为长序列分窗口监督。"></a>
+<figcaption><span class="figNumber" data-zh="图 4">Fig. 4</span><span data-zh="训练与采样流程。点选下方的 A、B、C，可在图中定位对应步骤。">Training and sampling. Select A, B or C below to locate each stage in the diagram.</span><button type="button" class="figOpen" aria-haspopup="dialog" aria-label="Enlarge figure 4 / 放大图 4"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button></figcaption>
+</figure>
+<div class="stagePick" role="group" aria-label="Highlight a stage / 在图中定位训练阶段">
+ <button type="button" data-focus="A" aria-pressed="false" aria-label="A · Causal adaptation / 因果适配"><b>A</b><span class="stageTitle" data-zh="因果适配">Causal adaptation</span><span class="stageBody" data-zh="先用通用视频训练 MiniMax-H3，再用带时间标注的数字人视频继续训练。看左图的 N₃ 行，模型能看到前两段的干净样本，但看不到当前段的正确答案。">We first train MiniMax-H3 on general video, then on avatars with timed instructions. In row N₃, the model can see the two preceding clean chunks. The answer for the current chunk stays hidden.</span></button>
+ <button type="button" data-focus="B" aria-pressed="false" aria-label="B · Four-step generation / 四步生成"><b>B</b><span class="stageTitle" data-zh="四步生成">Four-step generation</span><span class="stageBody" data-zh="教师模型记录声音和画面从噪声变成清晰片段的过程。通过因果 ODE 蒸馏，学生模型学习从中间状态预测这条轨迹的终点。推理时，每段只需四步去噪。">A teacher records how audio and video evolve from noise into a clean chunk. Causal ODE distillation teaches the student to predict that endpoint from intermediate states. It uses four denoising steps at inference.</span></button>
+ <button type="button" data-focus="C" aria-pressed="false" aria-label="C · Long rollouts / 长程训练"><b>C</b><span class="stageTitle" data-zh="长程训练">Long rollouts</span><span class="stageBody" data-zh="一次生成中的小误差可能影响后续对话。训练时，学生模型持续使用自己生成的历史。我们保留跨窗口的近期上下文，再通过投影分布匹配蒸馏（PDMD）逐个窗口进行监督。">Small errors can carry into the next turn. The student practices on its own output. We score one window at a time with projected distribution matching distillation (PDMD), retaining recent context across windows.</span></button>
+</div>
+</div>
+<h4 data-zh="播放时长与启动延迟">What the two timings mean</h4>
+<p data-zh="<strong>708 毫秒</strong>是每段视频的播放时长。报告中的 <strong>900 毫秒</strong> 是启动延迟（TTFT）。系统采用八路序列并行和低精度推理，启动后以每秒 24 帧输出 1344 × 768 的视频。">The <strong>708 ms</strong> describes how much video a chunk contains. The reported <strong>900 ms</strong> measures startup latency (TTFT). With eight-way sequence parallelism and low-precision inference, the system then streams 1344 × 768 video at 24 fps.</p>
+</section>
+<section id="speech" class="guidePart" tabindex="-1" aria-labelledby="speechHeading">
+<div class="guideKicker"><b>04</b><span data-zh="流式语音">Speech</span></div>
+<h3 id="speechHeading" data-zh="一句话，<em>分几段说完。</em>">A sentence spans <em>many chunks.</em></h3>
+<p class="reportLead" data-zh="一句话常常横跨好几个片段。如果角色每次只能看到眼前要念的词，就容易在不该停顿的地方停下。我们把前后文一起交给模型，同时单独标出当前应该读出的词。">A chunk can end halfway through a phrase. If the avatar saw only the words it had to say right now, it could pause in the wrong place. We give it a little text on either side, with a separate instruction specifying exactly which words to speak.</p>
+<div class="wordDemo" id="speechWindow">
+ <div class="windowTop">
+ <span data-zh="点选短语，移动文本窗口">Select a phrase to move the window</span>
+ <span class="windowIndex" aria-hidden="true">W₂</span>
+ </div>
+ <div id="phraseChoices" role="group" aria-label="Choose target words / 选择当前要说的词" lang="en">
+  <button type="button" data-step="0" aria-pressed="false">When the</button> <button type="button" data-step="1" aria-pressed="true">light turns</button> <button type="button" data-step="2" aria-pressed="false">green, we</button> <button type="button" data-step="3" aria-pressed="false">can cross</button> <button type="button" data-step="4" aria-pressed="false">the street.</button>
+ </div>
+ <dl class="windowDetail" aria-live="polite" aria-atomic="true">
+  <div><dt data-zh="前文">History</dt><dd id="preceding">When the</dd></div>
+  <div><dt data-zh="当前发音">Spoken now</dt><dd id="spoken">light turns</dd></div>
+  <div><dt data-zh="下文预读">Lookahead</dt><dd id="ahead">green,</dd></div>
+ </dl>
+</div>
+<p id="phraseNote" aria-live="polite" aria-atomic="true">
+ <span data-zh="开头没有前文。说出 “When the” 时，YiMu 已经能看到下一段的 “light turns”，可以为接下来的词安排节奏。" hidden>At the start of the sentence, YiMu has no earlier words to draw on. It can already see “light turns” while it speaks the first two words.</span>
+ <span data-zh="读到 “light turns” 时，YiMu 已经能看到 “green” 后的逗号。预读到这里截止，下一分句的 “we” 还不在窗口里。">As YiMu says “light turns” it can see the comma after “green”. The lookahead stops there, before “we” begins the next clause.</span>
+ <span data-zh="这段跨过了逗号。YiMu 用 “green” 收住前半句，接着说出后半句的第一个词 “we”。预读窗口里已经出现了 “can cross”。" hidden>This chunk straddles the comma. YiMu finishes one clause with “green” and starts the next with “we”. It can also see that “can cross” comes next.</span>
+ <span data-zh="逗号现在划定了前文的范围。窗口里只保留后半句开头的 “we”。说出 “can cross” 时，YiMu 已经能看到句末的 “the street” 和句号。" hidden>The comma now limits how far back the text window reaches. Only “we” remains in the history. YiMu says “can cross” and can see the end of the sentence.</span>
+ <span data-zh="最后一段没有可预读的词。YiMu 可以回看同一分句里的 “we can cross”，然后用 “the street” 说完这句话。" hidden>The last chunk has no words ahead of it. YiMu sees “we can cross” in the history and finishes the sentence with “the street.”</span>
+</p>
+<figure class="paperFig" data-id="speech" >
+<a class="plate" href="assets/report/speech.webp" data-figure="5" aria-haspopup="dialog"><img src="assets/report/speech.webp" loading="lazy" decoding="async" fetchpriority="low" width="2420" height="801" alt="Five overlapping text windows and the reuse of a single voice embedding across successive chunks." data-alt-zh="五个相互重叠的文本窗口，以及多个片段共用同一音色参考的方式。"></a>
+<figcaption><span class="figNumber" data-zh="图 5">Fig. 5</span><span data-zh="文本窗口不断前移。即使开头的语音已移出窗口，每个片段依然能使用缓存里的同一份音色参考。">The text window advances with each chunk. Every chunk can still use the same cached voice reference, even after the opening audio leaves the context window.</span><button type="button" class="figOpen" aria-haspopup="dialog" aria-label="Enlarge figure 5 / 放大图 5"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button></figcaption>
+</figure>
+</section>
+<section id="examples" class="guidePart" tabindex="-1" aria-labelledby="examplesHeading">
+<div class="guideKicker"><b>05</b><span data-zh="画面对比">Visual examples</span></div>
+<h3 id="examplesHeading" data-zh="同一条指令，<em>四个模型的表现。</em>">One instruction, <em>four models.</em></h3>
+<p class="reportLead" data-zh="从上到下看一列，可以比较不同模型在同一时刻的表现。沿着一行从左往右看，还能判断角色松手后物体是否留在原处，下一个动作是否按时开始。">Read each column from top to bottom to compare the same moment across models. Then follow a row from left to right. Does the object stay in place after the avatar lets go? Does the next movement start on cue?</p>
+<div class="choiceBar" id="caseChoice" role="group" aria-label="Pick a scene / 选择对比场景">
+<button type="button" data-key="cup" aria-pressed="true" aria-controls="scene-cup"><span data-zh="蓝杯子">Blue cup</span></button>
+<button type="button" data-key="collar" aria-pressed="false" aria-controls="scene-collar"><span data-zh="牛仔外套">Jacket</span></button>
+<button type="button" data-key="piano" aria-pressed="false" aria-controls="scene-piano"><span data-zh="钢琴">Piano</span></button>
+<button type="button" data-key="jar" aria-pressed="false" aria-controls="scene-jar"><span data-zh="玻璃罐">Glass jar</span></button>
+</div>
+<div id="caseViews" aria-live="polite">
+<figure class="paperFig" data-id="cup" id="scene-cup">
+<a class="plate" href="assets/report/cup.webp" data-figure="8" aria-haspopup="dialog"><img src="assets/report/cup.webp" loading="lazy" decoding="async" fetchpriority="low" width="2496" height="1204" alt="Rows compare Duo v1, MiniMax-H3, LiveAvatar and YiMu v1 across six moments in a home office." data-alt-zh="四行依次是 Duo v1、MiniMax-H3、LiveAvatar 和 YiMu v1 在书桌旁六个时刻的生成画面。"></a>
+<figcaption><span class="figNumber" data-zh="图 8">Fig. 8</span><span data-zh="第 25 秒看角色端杯子的手，第 40 秒看另一只手如何移向触控板。">At 25 s, look at the hand holding the cup. At 40 s, follow the other hand toward the trackpad.</span><button type="button" class="figOpen" aria-haspopup="dialog" aria-label="Enlarge figure 8 / 放大图 8"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button></figcaption>
+</figure>
+<figure class="paperFig" data-id="collar" id="scene-collar" hidden>
+<a class="plate" href="assets/report/collar.webp" data-figure="7" aria-haspopup="dialog"><img src="assets/report/collar.webp" loading="lazy" decoding="async" fetchpriority="low" width="2496" height="1204" alt="Six timestamps show a woman listening, raising her palm, smoothing a pocket and adjusting a collar." data-alt-zh="六个时间点展示角色倾听、摊开手掌、抚平口袋和整理衣领。"></a>
+<figcaption><span class="figNumber" data-zh="图 7">Fig. 7</span><span data-zh="第 26 秒，角色抚平口袋。第 42 秒，指令改为整理衣领。留意不同模型中手落在衣服的什么位置。">At 26 s, she smooths the pocket. At 42 s, the instruction shifts to the collar. Look at which part of the jacket her hand reaches.</span><button type="button" class="figOpen" aria-haspopup="dialog" aria-label="Enlarge figure 7 / 放大图 7"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button></figcaption>
+</figure>
+<figure class="paperFig" data-id="piano" id="scene-piano" hidden>
+<a class="plate" href="assets/report/piano.webp" data-figure="12" aria-haspopup="dialog"><img src="assets/report/piano.webp" loading="lazy" decoding="async" fetchpriority="low" width="2496" height="1204" alt="Four models follow a seated speaker who touches the piano keys and returns to the conversation." data-alt-zh="四个模型展示坐着说话的角色如何伸手触碰琴键，再回到对话。"></a>
+<figcaption><span class="figNumber" data-zh="图 12">Fig. 12</span><span data-zh="第 34 秒，手应该触到琴键。第 43 秒，角色回到对话中，观察琴的位置有没有变化。">At 34 s, his hand should reach the keys. See whether the piano stays in place when he returns to the conversation at 43 s.</span><button type="button" class="figOpen" aria-haspopup="dialog" aria-label="Enlarge figure 12 / 放大图 12"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button></figcaption>
+</figure>
+<figure class="paperFig" data-id="jar" id="scene-jar" hidden>
+<a class="plate" href="assets/report/jar.webp" data-figure="13" aria-haspopup="dialog"><img src="assets/report/jar.webp" loading="lazy" decoding="async" fetchpriority="low" width="2496" height="1204" alt="A man gestures toward a glass jar and lifts it with both hands in a kitchen scene." data-alt-zh="厨房里，角色先向观众示意玻璃罐，再双手拿起它。"></a>
+<figcaption><span class="figNumber" data-zh="图 13">Fig. 13</span><span data-zh="依次看第 13、28 和 36 秒。脚本要求角色先扶稳罐子，再向观众展示，最后用双手把它举起来。">Follow the jar at 13, 28 and 36 s. The script asks the speaker to steady it, present it and finally lift it with both hands.</span><button type="button" class="figOpen" aria-haspopup="dialog" aria-label="Enlarge figure 13 / 放大图 13"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button></figcaption>
+</figure>
+</div>
+<h4 data-zh="改完之后，变化能保持多久？">Does an edit last?</h4>
+<p data-zh="判断编辑效果，还要看最后一列。最下面一行里，角色在第 46.75 秒穿上了黄色雨衣。到第 59 秒，人物动作已经变化，雨衣还在。我们也观察到部分物体或属性在编辑后恢复原状，连续多次编辑的一致性仍有提升空间。">The last column matters as much as the moment of the edit. In the bottom row, the rain poncho is visible at 46.75 seconds. At 59 seconds, the speaker has moved and the poncho is still there. We also saw cases where an object or attribute reverted to its original state. Preserving successive edits remains an open problem.</p>
+<figure class="paperFig" data-id="edits" >
+<a class="plate" href="assets/report/edits.webp" data-figure="14" aria-haspopup="dialog"><img src="assets/report/edits.webp" loading="lazy" decoding="async" fetchpriority="low" width="2330" height="1907" alt="Before, during and after changing a scarf, a shirt, a glass sphere and a rain poncho in realistic and stylized scenes." data-alt-zh="写实与风格化场景中围巾、衬衫、玻璃球和雨衣在编辑前、编辑中和编辑后的对照。"></a>
+<figcaption><span class="figNumber" data-zh="图 14">Fig. 14</span><span data-zh="五组添加、移除、改色与替换案例。最右一列展示编辑一段时间后的状态。">Five examples of adding, removing, recoloring and replacing objects. The last column checks the later state.</span><button type="button" class="figOpen" aria-haspopup="dialog" aria-label="Enlarge figure 14 / 放大图 14"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button></figcaption>
+</figure>
+</section>
+<section id="results" class="guidePart" tabindex="-1" aria-labelledby="resultsHeading">
+<div class="guideKicker"><b>06</b><span data-zh="定量评测">Benchmark</span></div>
+<h3 id="resultsHeading" data-zh="数字人能否<em>按脚本演完一分钟？</em>">How closely does YiMu <em>follow the script?</em></h3>
+<p class="reportLead" data-zh="我们用同一组 50 个一分钟场景测试了六个模型，包括 28 个中文场景和 22 个英文场景。每个模型在每个场景生成一条视频，共 <strong>300 条</strong>。评测逐一对照原始脚本，检查台词、动作时机和场景状态。">We gave six models the same 50 one-minute scenarios, 28 in Chinese and 22 in English. Each model produced one video per scenario. Across <strong>300 videos</strong>, we evaluated the dialogue, timing and the state of the scene against the original scripts.</p>
+<div class="choiceBar" id="metricChoice" role="group" aria-label="Choose metrics / 选择评测指标">
+ <button type="button" data-key="actions" aria-pressed="true" aria-controls="metrics-actions"><span data-zh="指令与连贯性">Instructions & continuity</span></button>
+ <button type="button" data-key="quality" aria-pressed="false" aria-controls="metrics-quality"><span data-zh="画面与声音">Picture & sound</span></button>
+</div>
+<div id="scoreTables">
+<div class="resultTable" id="metrics-actions"><div class="tableView" role="region" aria-labelledby="actionsCaption" tabindex="0"><table><caption id="actionsCaption" class="srOnly" data-zh="指令遵循与时间一致性">Script following and temporal consistency</caption><thead><tr><th scope="col" data-zh="模型">Model</th><th scope="col" data-zh="指令<br>遵循 ↑">Instruction<br>following ↑</th><th scope="col" data-zh="片段<br>完成度 ↑">Segment<br>completion ↑</th><th scope="col" data-zh="动作后<br>稳定性 ↑">Post-action<br>stability ↑</th><th scope="col" data-zh="长程<br>保持 ↑">Long-horizon<br>preservation ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">YiMu v1</th><td>78.98</td><td>65.54</td><td>94.67</td><td>94.87</td></tr>
+<tr><th scope="row">MiniMax-H3 Ref2VA</th><td>76.56</td><td>64.70</td><td>92.97</td><td>86.39</td></tr>
+<tr><th scope="row">LiveAvatar</th><td>69.64</td><td>56.64</td><td>80.81</td><td>94.21</td></tr>
+<tr><th scope="row">Duo v1</th><td>54.26</td><td>43.25</td><td>70.08</td><td>57.89</td></tr>
+<tr><th scope="row">TaoMate</th><td>50.65</td><td>55.30</td><td>60.00</td><td>93.89</td></tr>
+<tr><th scope="row">OmniForcing</th><td>26.38</td><td>33.76</td><td>36.25</td><td>26.60</td></tr>
+</tbody></table></div></div>
+<div class="resultTable" id="metrics-quality" hidden><div class="tableView" role="region" aria-labelledby="qualityCaption" tabindex="0"><table><caption id="qualityCaption" class="srOnly" data-zh="画质与音画同步">Visual quality and audiovisual synchronization</caption><thead><tr><th scope="col" data-zh="模型">Model</th><th scope="col" data-zh="音画偏移<br>（毫秒）↓">A/V offset<br>(ms) ↓</th><th scope="col" data-zh="唇音同步 ↑">LipSync ↑</th><th scope="col" data-zh="美学<br>评分 ↑">Aesthetic<br>score ↑</th><th scope="col" data-zh="音画一致 ↑">Align ↑</th><th scope="col" data-zh="表现力 ↑">Express ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">YiMu v1</th><td>14</td><td>4.9944</td><td>0.5363</td><td>5.00</td><td>4.00</td></tr>
+<tr><th scope="row">MiniMax-H3 Ref2VA</th><td>62</td><td>4.8953</td><td>0.5172</td><td>5.00</td><td>4.00</td></tr>
+<tr><th scope="row">LiveAvatar</th><td>324</td><td>3.3380</td><td>0.5200</td><td>4.92</td><td>4.00</td></tr>
+<tr><th scope="row">Duo v1</th><td>142</td><td>3.7874</td><td>0.4637</td><td>4.20</td><td>3.98</td></tr>
+<tr><th scope="row">TaoMate</th><td>106</td><td>3.9306</td><td>0.5309</td><td>4.96</td><td>4.00</td></tr>
+<tr><th scope="row">OmniForcing</th><td>976</td><td>0.8431</td><td>0.4411</td><td>2.62</td><td>3.80</td></tr>
+</tbody></table></div></div>
+</div>
+<div class="tableFoot"><span data-zh="表 3　·　↑ 越高越好　↓ 越低越好">Table 3　·　↑ Higher is better　↓ Lower is better</span><span class="swipeNote" data-zh="左右滑动查看更多 →">Scroll for more →</span></div>
+<div class="readingNotes">
+ <div><h4 data-zh="整段脚本的执行情况">Following the whole script</h4>
+ <p data-zh="YiMu v1 的指令遵循得分为 <strong>78.98</strong>，比 MiniMax-H3 高 2.42 分。在动作开始的时机上，MiniMax-H3 更接近脚本要求，时间定位得分为 60.49，YiMu 为 46.17。">YiMu v1 scored <strong>78.98</strong> for instruction following, 2.42 points above MiniMax-H3. MiniMax-H3 started actions closer to their scheduled times, scoring 60.49 on temporal grounding against 46.17 for YiMu.</p>
+ </div>
+ <div><h4 data-zh="语音和画面能否同步">Keeping speech in sync</h4>
+ <p data-zh="YiMu 的平均音画绝对偏移为 <strong>14 毫秒</strong>，MiniMax-H3 为 62 毫秒。我们分别在视频开头和结尾附近测量这个数值，用它衡量成片中的音画同步程度。">The mean absolute offset between sound and picture was <strong>14 ms</strong> for YiMu and 62 ms for MiniMax-H3. We measured this near the start and end of each video. These offsets describe synchronization within the output.</p>
+ </div>
+</div>
+<details class="metricGuide">
+ <summary><span data-zh="这些指标是如何计算的？">How we scored the videos</span></summary>
+ <p data-zh="<strong>指令与连贯性。</strong>同一场景下的六个视频共用一份检查清单。指令遵循评估完整脚本，片段完成度考察每段结束时是否达到目标状态。稳定性关注动作结束后三秒，长程保持则比较开头六秒和视频最后 60% 的人物、环境与物体状态。"><strong>Instructions and continuity.</strong> We used the same checklist for all six videos in each scenario. The two instruction scores cover the full script and the target state at the end of each segment. Stability covers the three seconds after an action. Preservation compares the first six seconds with the final 60% of the video.</p>
+ <p data-zh="<strong>画面与声音。</strong>美学评分基于均匀抽取的 16 帧。SyncNet 评估口型与语音的同步置信度，Synchformer 估计音画偏移。音画一致性和表现力采用五分制，分别考察音画是否协调，以及声音能否传达情绪。"><strong>Picture and sound.</strong> We sampled 16 frames for aesthetics. SyncNet measures lip-sync confidence and Synchformer estimates audio–video offset. Align and Express are five-point ratings of audiovisual coherence and how well the sound conveys the mood.</p>
+ <a class="reportSource" href="https://arxiv.org/pdf/2612.45409#page=13" target="_blank" rel="noopener"><span data-zh="查看评测方法">Evaluation protocol</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+</details>
+<h4 class="spokenTitle" data-zh="台词说对了吗？">Did the avatar say the right words?</h4>
+<p data-zh="在另一项测试中，我们转写了来自 <strong>10 个领域的 100 条语音</strong>，逐条与目标台词对齐。YiMu v1 的<strong>字符级保真度为 99.39%</strong>。这一指标等于 1 减去字符错误率，计入替换、删除和插入错误。读音和声调都相同的字视为匹配。">In a separate test, we transcribed <strong>100 utterances across 10 domains</strong> and compared each transcript with its target. YiMu v1 reached <strong>99.39% character-level fidelity</strong>. This score subtracts substitutions, deletions and insertions from a perfect match. Characters with identical pronunciation and tone count as matches.</p>
+<figure class="paperFig" data-id="voices" >
+<a class="plate" href="assets/report/voices.webp" data-figure="16" aria-haspopup="dialog"><img src="assets/report/voices.webp" loading="lazy" decoding="async" fetchpriority="low" width="2100" height="600" alt="Ten YiMu sample frames for science, daily skills, travel, education, sport, work, products, emotional support, numbers and creative expression." data-alt-zh="十个领域的场景样例，包括科学、日常技能、出行、教学、运动、工作、产品、情感、数字和创意表达。"></a>
+<figcaption><span class="figNumber" data-zh="图 16">Fig. 16</span><span data-zh="语音测试覆盖十个领域，从自然科学到创意表达。">The speech test covers ten domains, from natural science to creative expression.</span><button type="button" class="figOpen" aria-haspopup="dialog" aria-label="Enlarge figure 16 / 放大图 16"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Enlarge</span></button></figcaption>
+</figure>
+<div class="resultTable" id="metrics-spoken"><div class="tableView" role="region" aria-labelledby="spokenCaption" tabindex="0"><table><caption id="spokenCaption" class="srOnly" data-zh="语音内容保真度">Spoken content fidelity</caption><thead><tr><th scope="col" data-zh="训练设置">Training setting</th><th scope="col" data-zh="步数">Steps</th><th scope="col" data-zh="替换率<br>(%) ↓">Substitution<br>(%) ↓</th><th scope="col" data-zh="删除率<br>(%) ↓">Deletion<br>(%) ↓</th><th scope="col" data-zh="插入率<br>(%) ↓">Insertion<br>(%) ↓</th><th scope="col" data-zh="保真度<br>(%) ↑">Fidelity<br>(%) ↑</th></tr></thead>
+<tbody>
+<tr><th scope="row">YiMu v1</th><td>4</td><td>0.16</td><td>0.37</td><td>0.08</td><td>99.39</td></tr>
+<tr><th scope="row"><span data-zh="YiMu v1（未优化视觉提示）">YiMu v1 without visual prompt refinement</span></th><td>4</td><td>0.28</td><td>0.93</td><td>0.00</td><td>98.78</td></tr>
+<tr><th scope="row"><span data-zh="教师强制训练模型">Teacher forcing</span></th><td>50</td><td>0.73</td><td>0.28</td><td>0.37</td><td>98.62</td></tr>
+</tbody></table></div></div>
+<div class="tableFoot"><span data-zh="表 4　·　字符错误率与内容保真度">Table 4　·　Character error rates and fidelity</span><span class="swipeNote" data-zh="左右滑动查看更多 →">Scroll for more →</span></div>
+<p class="tableFinding" data-zh="在同样使用四步去噪的情况下，训练时优化视觉提示后，这组测试中的语音保真度从 98.78% 提升至 99.39%。">With the same four denoising steps, refining visual prompts during training raised speech fidelity from 98.78% to 99.39% on this test.</p>
+</section>
+<section id="study" class="guidePart" tabindex="-1" aria-labelledby="studyHeading">
+<div class="guideKicker"><b>07</b><span data-zh="用户研究">Viewer study</span></div>
+<h3 id="studyHeading" data-zh="观众<em>更喜欢哪一段？</em>">Which video <em>did viewers prefer?</em></h3>
+<p class="reportLead" data-zh="观众看到参考图、脚本和两段同步播放的视频。模型名称被隐藏，左右位置随机分配。观众可以选择更好的一段，也可以判为平局或跳过。">Viewers saw the same reference image and script alongside two synchronized videos. The model names were hidden and the videos switched sides at random. Viewers could choose either video, call a tie or skip the pair.</p>
+<figure class="preference">
+ <div class="prefKey"><div><i class="color0"></i><span data-zh="偏好 YiMu v1">YiMu v1 preferred</span></div><div><i class="color1"></i><span data-zh="平局">Tie</span></div><div><i class="color2"></i><span data-zh="偏好对比模型">Other model preferred</span></div></div>
+ <table>
+  <caption class="srOnly" data-zh="成对偏好判断占比">Share of pairwise judgments</caption>
+  <thead><tr><th scope="col" data-zh="对比模型">Compared with</th><th class="graphHead" aria-hidden="true"></th><th scope="col">YiMu</th><th scope="col" data-zh="平局">Tie</th><th scope="col" data-zh="对方">Other</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">OmniForcing</th><td aria-hidden="true" class="barCell"><div class="prefBar"><i class="color0" style="flex:97.8"></i><i class="color1" style="flex:0"></i><i class="color2" style="flex:2.2"></i></div></td><td>97.8%</td><td>0.0%</td><td>2.2%</td></tr>
+  <tr><th scope="row">TaoMate</th><td aria-hidden="true" class="barCell"><div class="prefBar"><i class="color0" style="flex:95.8"></i><i class="color1" style="flex:0"></i><i class="color2" style="flex:4.2"></i></div></td><td>95.8%</td><td>0.0%</td><td>4.2%</td></tr>
+  <tr><th scope="row">Duo v1</th><td aria-hidden="true" class="barCell"><div class="prefBar"><i class="color0" style="flex:90.2"></i><i class="color1" style="flex:2.4"></i><i class="color2" style="flex:7.3"></i></div></td><td>90.2%</td><td>2.4%</td><td>7.3%</td></tr>
+  <tr><th scope="row">LiveAvatar</th><td aria-hidden="true" class="barCell"><div class="prefBar"><i class="color0" style="flex:80.4"></i><i class="color1" style="flex:4.3"></i><i class="color2" style="flex:15.2"></i></div></td><td>80.4%</td><td>4.3%</td><td>15.2%</td></tr>
+  <tr><th scope="row">MiniMax-H3</th><td aria-hidden="true" class="barCell"><div class="prefBar"><i class="color0" style="flex:44.7"></i><i class="color1" style="flex:27.7"></i><i class="color2" style="flex:27.7"></i></div></td><td>44.7%</td><td>27.7%</td><td>27.7%</td></tr>
+  </tbody>
+ </table>
+ <figcaption><span class="figNumber" data-zh="图 15">Fig. 15</span><span data-zh="50 个场景中的成对投票。统计包含平局，不计跳过的题目。各项百分比分别四舍五入。">Pairwise votes across 50 scenarios. We counted ties, excluded skipped pairs and rounded each share independently.</span></figcaption>
+</figure>
+<p data-zh="与 MiniMax-H3 的对比最为接近。<strong>44.7%</strong> 的判断偏好 YiMu，27.7% 偏好 MiniMax-H3，另有 27.7% 判为平局。与其余四个模型分别对比时，偏好 YiMu 的比例在 80.4% 到 97.8% 之间。">MiniMax-H3 was the closest comparison. Viewers chose YiMu in <strong>44.7%</strong> of judgments, chose MiniMax-H3 in 27.7% and called 27.7% a tie. Against each of the other four models, YiMu received between 80.4% and 97.8% of the votes.</p>
+</section>
+<div class="guideEnd">
+ <div><span class="endLabel" data-zh="YiMu v1　/　技术报告">YiMu v1　/　Technical report</span>
+ <a href="https://arxiv.org/abs/2612.45409" target="_blank" rel="noopener">arXiv 2612.45409 <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+ <a href="#features" class="advance"><span data-zh="查看功能">Explore features</span><svg aria-hidden="true"><use href="#next"/></svg></a>
+</div>
+  </article>
+ </div>
+</section>
+<section id="features" class="chapter" aria-labelledby="featureTitle">
+ <div class="featureIntro">
+  <div class="eyebrow"><i></i><span data-zh="03　/　功能">03　/　Features</span></div>
+  <h2 id="featureTitle" data-zh="YiMu <em>能做什么？</em>">What can <em>YiMu</em> do?</h2>
+ </div>
+ <div id="choices" role="group" aria-label="Features / 功能"></div>
+ <div class="showcase">
+  <div class="movie cinema" id="exampleStage">
+   <video id="example" controls playsinline preload="none" aria-label="Feature example / 功能示例" aria-describedby="explainer"></video>
+   <button class="bigPlay" aria-label="Play example / 播放示例"><svg><use href="#play"/></svg></button>
+  </div>
+  <div id="styleGrid" hidden></div>
+ </div>
+ <div class="featureDock">
+  <div id="voiceOptions" role="group" aria-label="Voice examples / 音色案例"></div>
+  <p id="explainer"></p>
+  <div id="cues" class="cueList" role="group" aria-label="Jump to a moment / 跳到对应片段"></div>
+  <a class="advance" href="#gallery"><span data-zh="浏览案例">Explore gallery</span><svg aria-hidden="true"><use href="#next"/></svg></a>
+ </div>
+</section>
+<section id="gallery" class="chapter" aria-labelledby="galleryTitle">
+ <div class="eyebrow"><i></i><span data-zh="04　/　案例库">04　/　Gallery</span></div>
+ <div class="split">
+  <h2 id="galleryTitle" data-zh="看动作，<em>听原声。</em>">See and <em>hear the reply.</em></h2>
+  <p data-zh="从一句回答到一分钟的连续互动，每段都保留了角色的中文或英文原声。">From a single reply to a minute of continuous interaction, each scene plays with its original Mandarin or English dialogue.</p>
+ </div>
+ <div id="filters" role="group" aria-label="Filter scenes / 筛选案例"></div>
+ <div id="cards"></div>
+ <button class="outline" id="more"></button>
+ <a class="advance" href="#demo"><span data-zh="观看实操演示">Watch the demo</span><svg aria-hidden="true"><use href="#next"/></svg></a>
+</section>
+<section id="demo" class="chapter" aria-labelledby="demoTitle">
+ <div class="demoHeading">
+  <div class="eyebrow"><i></i><span data-zh="05　/　实录">05　/　Demo</span></div>
+  <h2 id="demoTitle" data-zh="YiMu <em>实操演示</em>">YiMu <em>in action.</em></h2>
+ </div>
+ <div class="recordingFrame">
+  <video id="recording" controls playsinline preload="metadata" data-master="demo.mp4" aria-label="YiMu demo / YiMu 操作实录"></video>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#film" class="brand"><span class="srOnly">YiMu</span></a><a href="#film"><span data-zh="回到顶部">Back to top</span> ↑</a></div></footer>
+<dialog id="figureViewer" aria-labelledby="figureTitle">
+ <div class="zoomBar">
+  <span id="figureTitle"></span>
+  <button id="fitFigure" aria-pressed="false"><svg aria-hidden="true"><use href="#expand"/></svg><span data-zh="放大">Zoom in</span></button>
+  <button class="circle" id="closeFigure" autofocus aria-label="Close figure / 关闭大图"><svg aria-hidden="true"><use href="#close"/></svg></button>
+ </div>
+ <div class="panFig" tabindex="0" role="region" aria-label="Figure detail / 图片细节">
+  <img id="fullFigure" draggable="false" alt="">
+ </div>
+ <div class="zoomLabel"><span id="figureDescription"></span><a id="sourceFigure" target="_blank" rel="noopener"><span data-zh="在论文中查看">View in PDF</span><svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+</dialog>
+<dialog id="viewer" aria-labelledby="clipTitle">
+ <div class="dialogHead">
+  <span id="type"></span>
+  <button id="dismiss" aria-label="Close / 关闭" class="circle"><svg><use href="#close"/></svg></button>
+ </div>
+ <div class="cinema"><video id="player" playsinline controls></video></div>
+ <div class="dialogFoot">
+  <div><h3 id="clipTitle"></h3><p id="cueText"></p></div>
+  <div id="clipCues" class="cueList" role="group" aria-label="Jump to a voice / 跳到对应音色"></div>
+  <div class="tools">
+   <button class="circle prev" id="prevClip" aria-label="Previous / 上一个"><svg><use href="#next"/></svg></button>
+   <button id="nextClip" class="circle" aria-label="Next / 下一个"><svg><use href="#next"/></svg></button>
+  </div>
+ </div>
+</dialog>
+</body></html>
