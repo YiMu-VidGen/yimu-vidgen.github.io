@@ -3,29 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>YiMu · Direct your avatar in real time</title>
+<title>YiMu: Direct Your Avatar in Real Time with Versatile Control</title>
 <meta name="description" content="Explore YiMu v1, a streaming model for interactive avatars. Watch how a text cue changes speech, gestures, objects, and scenes while audio and video play together.">
 <meta name="theme-color" content="#f6f6fb">
-<meta property="og:title" content="YiMu · Direct your avatar in real time">
-<meta property="og:description" content="Meet YiMu v1 through the film, an illustrated guide to the methods and results, eight features, a gallery of talking avatars and a live demo.">
+<meta property="og:title" content="YiMu: Direct Your Avatar in Real Time with Versatile Control">
+<meta property="og:description" content="Meet YiMu v1 through the film, an interactive walkthrough, an illustrated guide to the methods and results, eight features, a gallery of talking avatars and an Avatar Studio recording.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YiMu">
 <meta property="og:image" content="https://yimu-vidgen.github.io/v1/assets/img/yimu-share.png">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="YiMu · Direct your avatar in real time">
+<meta property="og:image:alt" content="YiMu: Direct Your Avatar in Real Time with Versatile Control">
 <link rel="icon" type="image/png" href="assets/img/yimu-icon.png">
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/film/cover.webp" as="image" fetchpriority="high">
+<meta name="citation_author" content="Yanghao Wang">
+<meta name="citation_author" content="Hongrui Wang">
+<meta name="citation_author" content="Dong Liang">
+<meta name="citation_author" content="Yiling Kuang">
+<meta name="citation_author" content="Bowen Dong">
+<meta name="citation_author" content="Rongjin Guo">
+<meta name="citation_author" content="Leung Ka Chun">
+<meta name="citation_author" content="Yunqiao Yang">
+<meta name="citation_author" content="Jiale Yuan">
+<meta name="citation_author" content="Huankang Guan">
+<meta name="citation_author" content="Yuyang He">
+<meta name="citation_author" content="Xinyu Fu">
+<meta name="citation_author" content="Yang Bo">
+<meta name="citation_author" content="Tianyu Huang">
+<meta name="citation_author" content="Kien T. Pham">
+<meta name="citation_author" content="Chenyang Lei">
+<meta name="citation_author" content="Suiyun Zhang">
+<meta name="citation_author" content="Yuhao Liu">
+<meta name="citation_author" content="Rui Liu">
+<meta name="citation_author" content="Long Chen">
+<meta name="citation_title" content="YiMu: Direct Your Avatar in Real Time with Versatile Control">
+<meta name="citation_publication_date" content="2026/12/28">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.45409">
+<meta name="citation_arxiv_id" content="2612.45409">
 <script>
 if(!location.hash&&"scrollRestoration" in history)history.scrollRestoration="manual";
 try{const p=new URLSearchParams(location.search),d=document.documentElement
 for(const [k,options] of [['theme',['dark','light']],['lang',['en','zh']]]){const v=p.get(k)||localStorage.getItem('yimu-'+k)||localStorage.getItem('sm-'+k)
 if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
 </script>
-<link rel="stylesheet" href="site.css?v=guide2">
+<link rel="stylesheet" href="site.css?v=paper1">
 <link rel="stylesheet" href="guide.css?v=guide2">
-<script src="scenes.js" defer></script><script src="guide.js?v=guide2" defer></script><script src="app.js?v=guide2" defer></script>
+<link rel="stylesheet" href="research.css?v=paper1">
+<script src="scenes.js" defer></script>
+<script src="guide.js?v=guide2" defer></script>
+<script src="app.js?v=paper1" defer></script>
+<script src="research.js?v=paper1" defer></script>
+<script src="xiao-yi.js?v=paper1" defer></script>
 <noscript><style>#filmControls,#sound{display:none!important}</style></noscript>
 </head>
 <body>
@@ -47,10 +75,12 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
 </svg>
 <header id="bar">
  <div class="wrap barin">
-  <a href="#film" class="brand"><span class="srOnly">YiMu</span></a>
+  <a href="#paper" class="brand"><span class="srOnly">YiMu</span></a>
   <nav id="nav" aria-label="Sections">
-   <a href="#film" class="active" data-zh="短片">Film</a>
+   <a href="#paper" class="active" data-zh="首页">Home</a>
+   <a href="#film" data-zh="短片">Film</a>
    <a href="#overview" data-zh="介绍">Overview</a>
+   <a href="#method" data-zh="方法">Method</a>
    <a href="#features" data-zh="功能">Features</a>
    <a href="#gallery" data-zh="案例">Gallery</a>
    <a href="#demo" data-zh="实录">Demo</a>
@@ -70,8 +100,141 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
  <div id="readProgress" aria-hidden="true"></div>
 </header>
 <main>
+<section id="paper" aria-labelledby="paperTitle">
+ <div class="paper-shell">
+  <div class="hero-main">
+   <div class="paper-copy">
+    <h1 id="paperTitle">
+     <span class="paper-brand"><span class="paper-wordmark"><span class="srOnly">YiMu:</span></span><span class="version" aria-hidden="true">v1</span></span>
+     <span class="paper-words" data-zh="<button>实时</button><button>交互</button><button>数字人</button>，<br><em>从<button>声音</button>到<button>动作</button>，随你<button>指挥</button>。</em>"><button>Direct</button> Your <button>Avatar</button> in <button>Real Time</button><br>with <em><button>Versatile</button> <button>Control</button></em></span>
+    </h1>
+    <div class="team-line">
+     <button class="team-open" lang="en" aria-haspopup="dialog" aria-controls="credits">
+      <span>YiMu Team</span>
+      <span class="team-lab"><strong>(Celia Large Model Application Lab)</strong><svg aria-hidden="true"><use href="#arr"/></svg></span>
+     </button>
+    </div>
+    <dl class="project-roles">
+     <dt data-zh="项目负责人">Project Leader</dt>
+     <dd lang="en">Yuhao Liu<sup>1</sup></dd>
+     <dt data-zh="项目支持">Project Sponsors</dt>
+     <dd lang="en">Rui Liu<sup>1</sup><span aria-hidden="true"> · </span>Long Chen<sup>2</sup></dd>
+    </dl>
+    <p class="authors" lang="en"><span>Yanghao Wang<sup>1,2</sup></span> <span>Hongrui Wang<sup>1,2</sup></span> <span>Dong Liang<sup>1</sup></span> <span>Yiling Kuang<sup>1,3</sup></span> <span>Bowen Dong<sup>1</sup></span> <span>Rongjin Guo<sup>1,4</sup></span> <span>Leung Ka Chun<sup>1</sup></span> <span>Yunqiao Yang<sup>1,3</sup></span> <span>Jiale Yuan<sup>1,3</sup></span> <span>Huankang Guan<sup>1</sup></span> <span>Yuyang He<sup>1</sup></span> <span>Xinyu Fu<sup>1</sup></span> <span>Yang Bo<sup>1</sup></span> <span>Tianyu Huang<sup>1</sup></span> <span>Kien T. Pham<sup>1,2</sup></span> <span>Chenyang Lei<sup>1</sup></span> <span>Suiyun Zhang<sup>1</sup></span> <span>Yuhao Liu<sup>1</sup></span> <span>Rui Liu<sup>1</sup></span> <span>Long Chen<sup>2</sup></span></p>
+    <div class="affiliations" lang="en"><span><sup>1</sup>Huawei Research</span> <span><sup>2</sup>HKUST</span> <span><sup>3</sup>CUHK</span> <span><sup>4</sup>CityUHK</span></div>
+    <div class="paper-ctas">
+     <a class="paper-cta primary" href="#film"><svg><use href="#play"/></svg><span data-zh="观看短片">Watch film</span><time>1:17</time></a>
+     <a class="paper-cta" href="#method"><span data-zh="了解方法">How it works</span><svg><use href="#next"/></svg></a>
+     <button class="paper-cta cite-open" aria-haspopup="dialog" aria-controls="citeBox"><svg viewBox="0 0 24 24"><path d="M3 13c0-5 2-8 7-9v3c-2 .5-3 2-3 4h3v8H3zm11 0c0-5 2-8 7-9v3c-2 .5-3 2-3 4h3v8h-7z" fill="currentColor" stroke="none"/></svg><span data-zh="引用">Cite</span></button>
+    </div>
+   </div>
+   <div class="yi-space">
+ <svg class="yi-orbits" viewBox="0 0 600 500" aria-hidden="true">
+  <defs><linearGradient id="yiTrail" x2="1" y2=".1"><stop stop-color="#0ac4c6" stop-opacity=".02"/><stop offset=".44" stop-color="#01b7be"/><stop offset="1" stop-color="#6488ff" stop-opacity=".25"/></linearGradient></defs>
+  <g fill="none" stroke="url(#yiTrail)" stroke-width="1.2">
+   <ellipse cx="305" cy="277" rx="280" ry="99" transform="rotate(-24 305 277)" stroke-dasharray="3 6"/>
+   <ellipse cx="305" cy="277" rx="281" ry="125" transform="rotate(-22 305 277)" opacity=".42"/>
+  </g>
+  <g class="glints"><path fill="#09bcb9" d="M75 170q3 20 20 21-17 2-20 21-3-19-20-21 17-1 20-21"/>
+  <path fill="#ff9f56" d="M482 326q2 14 14 16-12 1-14 15-2-14-14-15 12-2 14-16"/>
+  <path fill="#4298ff" d="M489 140q3 14 14 15-11 1-14 15-2-14-14-15 12-1 14-15"/>
+  <circle fill="#fe935e" cx="130" cy="100" r="5"/><circle fill="#6f85fb" cx="145" cy="392" r="6"/><circle fill="#0bc8cf" cx="524" cy="290" r="4"/></g>
+ </svg>
+ <button id="yiRecall" type="button" hidden>
+  <span class="yi-sound" aria-hidden="true"></span>
+  <span class="yi-return"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3 10l5 5M4 10h11a5 5 0 0 1 0 10h-4"/></svg><span data-zh="召回小 Yi">Call Xiao Yi back</span></span>
+ </button>
+ <div class="yi-launch">
+ <button id="xiaoYi" type="button" aria-label="Jump, Xiao Yi! / 让小 Yi 跳一跳" aria-controls="yiWords">
+  <span id="yiWords"></span>
+  <svg class="yi-art" viewBox="0 0 420 414" fill="none" aria-hidden="true">
+   <defs>
+    <radialGradient id="shell" cx=".35" cy=".21" r=".81">
+      <stop stop-color="white"/><stop offset=".52" stop-color="#f4fcff"/><stop offset=".75" stop-color="#d4ecff"/><stop offset=".91" stop-color="#9ec0ed"/><stop offset="1" stop-color="#d9fdfc"/>
+    </radialGradient>
+    <linearGradient id="chin" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#cde0fb"/><stop offset=".91" stop-color="#8ba8d5"/><stop offset="1" stop-color="#befbef"/></linearGradient>
+    <radialGradient id="aqua" cx=".32" cy=".18" r=".91">
+     <stop stop-color="#affff6"/><stop offset=".21" stop-color="#19f0e0"/><stop offset=".54" stop-color="#00bdd4"/><stop offset=".84" stop-color="#007bdc"/><stop offset="1" stop-color="#14439d"/>
+    </radialGradient>
+    <linearGradient id="sea" x1=".12" y1="0" x2=".81" y2="1"><stop stop-color="#37ede0"/><stop offset=".42" stop-color="#00b9c6"/><stop offset="1" stop-color="#064fea"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".1" y2="1"><stop stop-color="#32497f"/><stop offset=".53" stop-color="#92acd4"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#d7fbff"/></linearGradient>
+    <radialGradient id="glass" cx=".48" cy=".52" r=".63"><stop stop-color="#08132c"/><stop offset=".6" stop-color="#0c1a37"/><stop offset=".83" stop-color="#182f59"/><stop offset=".93" stop-color="#284f84"/><stop offset="1" stop-color="#4597be"/></radialGradient>
+    <linearGradient id="shine" x2=".35" y2="1"><stop stop-color="white" stop-opacity=".72"/><stop offset=".38" stop-color="#c3ebff" stop-opacity=".24"/><stop offset="1" stop-color="#4ea8ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="led" x2="0" y2="1"><stop stop-color="white"/><stop offset=".4" stop-color="#8efffb"/><stop offset="1" stop-color="#0af3f3"/></linearGradient>
+    <linearGradient id="slate" x2=".2" y2="1"><stop stop-color="#344370"/><stop offset="1" stop-color="#101c3b"/></linearGradient>
+    <radialGradient id="floor"><stop stop-color="#3465be" stop-opacity=".27"/><stop offset="1" stop-color="#5c80ed" stop-opacity="0"/></radialGradient>
+    <filter id="lightLED" x="-.6" y="-.6" width="2.2" height="2.2"><feGaussianBlur stdDeviation="3.8"/></filter>
+    <path id="yiMask" d="M92 153C94 109 123 94 186 94C258 94 285 115 285 164C285 214 248 227 187 226C118 224 88 203 92 153Z"/>
+    <g id="eye"><rect x="-10" y="-19" width="20" height="40" rx="10" fill="#00e5ff" opacity=".53" filter="url(#lightLED)"/><rect x="-9" y="-18" width="18" height="36" rx="9" fill="url(#led)"/></g>
+    <g id="shoe"><path d="M-27 0q5-21 33-19C27-18 35-2 29 15C24 27-5 31-22 20Q-32 13-27 0" fill="url(#sea)"/><path d="M-26 4q-2-25 20-31C15-34 32-13 28 6C26 18-28 22-26 4" fill="url(#shell)"/></g>
+   </defs>
+   <ellipse class="yi-shadow" cx="212" cy="387" rx="112" ry="17" fill="url(#floor)"/>
+   <g class="yi-float">
+    <g class="yi-feet"><use href="#shoe" transform="translate(174 331) rotate(19)"/><use href="#shoe" transform="translate(256 328) rotate(-28)"/></g>
+    <path d="M155 241C129 289 150 331 212 332C275 333 299 291 265 238Z" fill="url(#shell)"/>
+    <path d="M142 251Q206 279 275 251L273 235H143Z" fill="url(#aqua)"/>
+    <path d="M205 266h7l5 10 5-10h7l-9 16v8h-7v-8Z" fill="url(#sea)"/>
+    <g transform="translate(280 261) rotate(-4)"><g class="yi-wave"><g transform="translate(15 0)">
+     <path d="M-12 20Q42 52 81-3L56-24Q37 0-12-10Z" fill="url(#chin)"/>
+     <rect x="24" y="-12" width="38" height="29" rx="12" transform="rotate(35 43 2)" fill="url(#aqua)"/>
+     <path d="M35-29Q23-48 31-53Q40-59 49-40L57-61Q62-72 71-67Q77-64 72-48Q80-63 89-57Q96-52 86-36Q94-43 99-36Q107-25 81-5Q65 9 47-5Q40-9 35-29Z" fill="url(#shell)" stroke="#8ec4ed" stroke-width="1.1"/>
+     <ellipse cx="62" cy="-26" rx="13" ry="10" transform="rotate(30 62 -26)" fill="url(#aqua)"/>
+    </g></g></g>
+    <g class="yi-head">
+     <path d="M194 83Q203 55 180 32Q170 20 184 13Q211 3 214 49Q225 13 245 20Q259 25 247 40Q223 56 222 81" fill="url(#aqua)"/>
+     <path d="M183 22Q187 16 194 22" stroke="white" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+     <rect x="58" y="130" width="42" height="76" rx="21" fill="url(#aqua)"/>
+     <path d="M79 147C81 88 129 62 201 59C283 54 326 87 335 150C348 230 298 258 202 255C103 252 71 219 79 147Z" fill="url(#chin)" stroke="#b1ccf1" stroke-width="1"/>
+     <path d="M79 145C84 88 128 59 202 57C273 55 316 81 329 136C345 204 302 237 208 238C113 239 72 206 79 145Z" fill="url(#shell)"/>
+     <path d="M116 91Q142 64 215 64" stroke="white" stroke-width="7" stroke-linecap="round" opacity=".93"/>
+     <use href="#yiMask" stroke="url(#rim)" stroke-width="11"/>
+     <use href="#yiMask" fill="url(#glass)" stroke="#112344" stroke-width="2"/>
+     <path d="M102 138Q108 100 181 99Q228 97 254 114Q163 111 104 183Q98 161 102 138Z" fill="url(#shine)"/>
+     <path d="M120 119Q141 105 163 105" stroke="#d9fffe" stroke-linecap="round" stroke-width="4.5" opacity=".5"/>
+     <path d="M233 214Q270 204 275 180" stroke="#79daff" stroke-linecap="round" stroke-width="3.7" opacity=".38"/>
+     <g class="yi-gaze">
+      <g class="yi-eyes"><use href="#eye" x="143" y="155"/><use href="#eye" x="227" y="155"/></g>
+      <path class="yi-happy" d="M130 159Q144 133 157 159M214 159Q227 133 240 159" stroke="#83ffff" stroke-width="8" stroke-linecap="round"/>
+      <path d="M174 176Q184 190 196 176" stroke="#82fffa" stroke-width="5.4" stroke-linecap="round"/>
+      <g fill="#ff8caa"><ellipse cx="125" cy="179" rx="10" ry="4.5"/><ellipse cx="246" cy="179" rx="10" ry="4.5"/></g>
+     </g>
+     <g transform="translate(322 163) rotate(-4)">
+      <ellipse rx="30" ry="47" fill="#2679b8"/><ellipse cx="4" cy="-2" rx="29" ry="45" fill="url(#aqua)"/><ellipse cx="11" cy="-3" rx="19" ry="34" fill="#b5ffff"/><ellipse cx="13" cy="-2" rx="18" ry="32" fill="url(#shell)"/><path d="M6-5v8m7-16V12m7-20V5" stroke="#008dca" stroke-linecap="round" stroke-width="3"/>
+     </g>
+    </g>
+    <g transform="rotate(-9 143 299)">
+     <rect x="97" y="264" width="102" height="74" rx="9" fill="url(#slate)" stroke="#45608f" stroke-width="2"/>
+     <path d="M100 271h98" stroke="#060e24" stroke-width="13"/>
+     <path d="M109 265l10 12m13-12 10 12m13-12 10 12m13-12 10 12" stroke="#fff" stroke-width="9"/>
+     <g class="yi-snap">
+      <rect x="96" y="249" width="104" height="16" rx="4" fill="#162647"/>
+      <path d="M110 251l9 12m13-12 10 12m13-12 10 12m13-12 10 12" stroke="#fff" stroke-width="9"/>
+     </g>
+     <path d="M100 258l13 17H99Z" fill="#64789e"/><circle cx="103" cy="264" r="2" fill="#ccdfff"/>
+     <path d="M118 303h65m-65 13h65" stroke="#d5edff" stroke-width="1.9" opacity=".8"/>
+     <path d="M125 291h3m6 0h12" stroke="#55ffec" stroke-width="4" stroke-linecap="round"/>
+     <path d="M148 304v12" stroke="white" stroke-width="1.6"/>
+    </g>
+    <path d="M111 247Q63 265 71 302Q74 320 92 318L111 290Q100 274 138 257Z" fill="url(#chin)"/>
+    <ellipse cx="96" cy="304" rx="24" ry="23" fill="url(#aqua)"/>
+    <path d="M85 301Q87 287 104 285Q125 280 119 292Q137 294 127 306Q132 318 111 323Q87 327 85 301Z" fill="url(#shell)"/>
+   </g>
+  </svg>
+ </button>
+ </div>
+ <button id="yiAuto" type="button" aria-pressed="true" aria-label="Auto-hop / 自动跳跃">
+  <svg aria-hidden="true"><use href="#pause"/></svg>
+ </button>
+</div>
+  </div>
+  <div class="highlights">
+   <div class="highlights-head"><div class="mini-label"><i></i><span data-zh="精选案例">Selected scenes</span></div><a href="#gallery" id="viewGallery"><span data-zh="全部案例">All scenes</span><span id="sceneCount"></span><svg><use href="#next"/></svg></a></div>
+   <div id="highlightRow"></div>
+  </div>
+ </div>
+</section>
 <section id="film" aria-label="YiMu">
- <h1 class="srOnly" data-zh="YiMu · 实时交互数字人">YiMu · Direct your avatar in real time</h1>
+ <h2 class="srOnly" data-zh="YiMu · 实时交互数字人">YiMu: Direct Your Avatar in Real Time with Versatile Control</h2>
  <div id="screen">
   <canvas id="aura" width="48" height="27" aria-hidden="true"></canvas>
   <div class="filmIntro">
@@ -178,7 +341,7 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
     <div class="railList">
      <a href="#background"><b>01</b><span data-zh="实时控制">Live control</span></a>
      <a href="#data"><b>02</b><span data-zh="训练数据">Training data</span></a>
-     <a href="#method"><b>03</b><span data-zh="生成方法">Generation</span></a>
+     <a href="#generation"><b>03</b><span data-zh="生成方法">Generation</span></a>
      <a href="#speech"><b>04</b><span data-zh="流式语音">Speech</span></a>
      <a href="#examples"><b>05</b><span data-zh="画面对比">Visual examples</span></a>
      <a href="#results"><b>06</b><span data-zh="定量评测">Benchmark</span></a>
@@ -190,7 +353,7 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
     <select id="guideSelect" aria-label="Jump to section / 跳转到解读章节">
 <option value="background" data-zh="01　实时控制">01　Live control</option>
 <option value="data" data-zh="02　训练数据">02　Training data</option>
-<option value="method" data-zh="03　生成方法">03　Generation</option>
+<option value="generation" data-zh="03　生成方法">03　Generation</option>
 <option value="speech" data-zh="04　流式语音">04　Speech</option>
 <option value="examples" data-zh="05　画面对比">05　Visual examples</option>
 <option value="results" data-zh="06　定量评测">06　Benchmark</option>
@@ -225,7 +388,7 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
  <div><b>4–5 s</b><p data-zh="她放下手，帽子逐渐变红。变色有独立的起止时间。">Her hand comes down as the cap turns red. The edit has its own start and end.</p></div>
 </div>
 </section>
-<section id="method" class="guidePart" tabindex="-1" aria-labelledby="methodHeading">
+<section id="generation" class="guidePart" tabindex="-1" aria-labelledby="methodHeading">
 <div class="guideKicker"><b>03</b><span data-zh="生成方法">Generation</span></div>
 <h3 id="methodHeading" data-zh="如何生成<em>接下来的 17 帧？</em>">How YiMu generates <em>the next 17 frames.</em></h3>
 <p class="reportLead" data-zh="在每秒 24 帧的设置下，17 帧对应约 <strong>708 毫秒</strong>。每段开始时，YiMu 都可以接收新指令。同一段里，声音和画面互相参考。跨段时，模型能回看已经生成的内容。">At 24 frames per second, a chunk of 17 frames lasts about <strong>708 ms</strong>. At each boundary, YiMu can take a new instruction. Within that interval, the voice and the picture inform each other. Across intervals, the model can look back at what it has already generated.</p>
@@ -390,14 +553,85 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
 <div class="guideEnd">
  <div><span class="endLabel" data-zh="YiMu v1　/　技术报告">YiMu v1　/　Technical report</span>
  <a href="https://arxiv.org/abs/2612.45409" target="_blank" rel="noopener">arXiv 2612.45409 <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
- <a href="#features" class="advance"><span data-zh="查看功能">Explore features</span><svg aria-hidden="true"><use href="#next"/></svg></a>
+ <a href="#method" class="advance"><span data-zh="分步了解方法">Explore the method</span><svg aria-hidden="true"><use href="#next"/></svg></a>
 </div>
   </article>
  </div>
 </section>
+<section id="method" class="chapter" aria-labelledby="methodTitle">
+ <div class="method-wrap">
+  <div class="method-head">
+   <div><div class="mini-label"><i></i><span data-zh="03　/　方法">03　/　Method</span></div>
+    <h2 id="methodTitle" data-zh="一句指令，<em>如何变成音画？</em>">How does <em>YiMu</em> work?</h2></div>
+   <p data-zh="从开口说话到拿起杯子，跟着同一段视频，看 YiMu 怎么接收指令、同步声音和画面，再把动作延续下去。">Follow a single shot from the first spoken words to a sip of water. See how YiMu responds to new directions and keeps speech and motion in sync.</p>
+  </div>
+  <div class="walkthrough">
+   <div role="tablist" aria-label="Method / 方法" id="methodTabs">
+    <button role="tab" id="mt0" aria-selected="true" aria-controls="ms0"><b>01</b><span data-zh="输入与指令">Inputs</span></button>
+    <button role="tab" id="mt1" aria-selected="false" aria-controls="ms1" tabindex="-1"><b>02</b><span data-zh="音画同步">Sync 17 frames</span></button>
+    <button role="tab" id="mt2" aria-selected="false" aria-controls="ms2" tabindex="-1"><b>03</b><span data-zh="四步生成">Distillation</span></button>
+    <button role="tab" id="mt3" aria-selected="false" aria-controls="ms3" tabindex="-1"><b>04</b><span data-zh="长程一致性">Long takes</span></button>
+   </div>
+   <div class="method-stage" role="tabpanel" id="ms0" aria-labelledby="mt0">
+    <div class="method-media">
+     <div class="method-film movie"><video id="deskFilm" controls playsinline preload="none" poster="assets/method/desk-0.jpg" aria-label="Desk sequence / 办公桌案例"></video>
+      <button class="bigPlay" aria-label="Play the desk clip / 播放办公桌案例"><svg><use href="#play"/></svg></button>
+     </div>
+     <div class="cueList" id="deskCues"></div>
+    </div>
+    <div class="method-text">
+     <small data-zh="参考图 · 参考音色 · 文字指令">Image · Voice · Text</small>
+     <h3 data-zh="一边说，一边做">A new cue mid-shot</h3>
+     <p data-zh="参考图给出人物和场景，声音样本提供音色。文字指令可以在生成中途改变，指定接下来的台词、动作或画面变化。">A reference image sets the character and scene. A voice sample supplies the timbre. During generation, text directions can change what the avatar says, how it moves and even the scene around it.</p>
+     <p data-zh="“喝口水，再用一下电脑。” 点视频下方的时间点，观察他是怎么回应这句指令的。">Choose a time below the video to see the response to “Take a sip, then use the laptop.”</p>
+     <button class="paper-cta primary method-next"><span data-zh="拆开看 17 帧">Inspect 17 frames</span><svg><use href="#next"/></svg></button>
+    </div>
+   </div>
+   <div class="method-stage" role="tabpanel" id="ms1" aria-labelledby="mt1" hidden>
+    <div class="method-media scrub-demo">
+     <div class="frame-inspector"><img alt="Speaking at the desk / 办公桌旁说话" id="chunkStill"><output id="frameNumber" for="frameSlider">01 / 17</output></div>
+     <div class="audio-strip">
+      <button id="chunkPlay" class="circle" aria-label="Play excerpt / 播放片段"><svg><use href="#play"/></svg></button>
+      <div class="peaks"><div aria-hidden="true" class="wave"><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:27.3%"></i><i style="height:30.4%"></i><i style="height:22.7%"></i><i style="height:41.0%"></i><i style="height:61.7%"></i><i style="height:61.9%"></i><i style="height:66.9%"></i><i style="height:71.6%"></i><i style="height:86.1%"></i><i style="height:91.8%"></i><i style="height:95.6%"></i><i style="height:93.1%"></i><i style="height:97.6%"></i><i style="height:99.5%"></i><i style="height:99.4%"></i><i style="height:99.4%"></i><i style="height:99.6%"></i><i style="height:97.3%"></i><i style="height:97.3%"></i><i style="height:92.4%"></i><i style="height:85.3%"></i><i style="height:61.4%"></i><i style="height:58.9%"></i><i style="height:51.5%"></i><i style="height:48.0%"></i><i style="height:55.0%"></i><i style="height:40.2%"></i><i style="height:17.6%"></i><i style="height:15.1%"></i><i style="height:13.5%"></i><i style="height:8.9%"></i><i style="height:5.8%"></i><i style="height:8.4%"></i><i style="height:13.0%"></i><i style="height:16.0%"></i><i style="height:17.2%"></i><i style="height:23.6%"></i><i style="height:20.1%"></i><i style="height:18.0%"></i><i style="height:16.2%"></i><i style="height:10.5%"></i><i style="height:21.6%"></i><i style="height:40.3%"></i><i style="height:50.9%"></i><i style="height:59.7%"></i><i style="height:56.4%"></i><i style="height:53.0%"></i><i style="height:51.8%"></i><i style="height:57.1%"></i><i style="height:69.1%"></i><i style="height:77.0%"></i><i style="height:77.4%"></i><i style="height:79.9%"></i><i style="height:71.1%"></i><i style="height:51.1%"></i><i style="height:38.9%"></i><i style="height:30.3%"></i><i style="height:18.2%"></i><i style="height:16.5%"></i><i style="height:11.2%"></i><i style="height:6.9%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.5%"></i><i style="height:9.4%"></i><i style="height:9.4%"></i><i style="height:12.2%"></i><i style="height:11.3%"></i><i style="height:14.2%"></i><i style="height:26.8%"></i><i style="height:48.9%"></i><i style="height:58.0%"></i><i style="height:96.5%"></i><i style="height:86.5%"></i><i style="height:90.9%"></i><i style="height:84.2%"></i><i style="height:93.9%"></i><i style="height:91.1%"></i><i style="height:92.9%"></i><i style="height:84.5%"></i><i style="height:86.2%"></i><i style="height:90.9%"></i><i style="height:93.2%"></i><i style="height:92.8%"></i><i style="height:83.4%"></i><i style="height:88.9%"></i><i style="height:81.1%"></i><i style="height:83.0%"></i><i style="height:83.5%"></i><i style="height:81.0%"></i><i style="height:86.3%"></i><i style="height:80.3%"></i><i style="height:88.6%"></i><i style="height:94.0%"></i><i style="height:94.1%"></i><i style="height:94.3%"></i><i style="height:97.2%"></i><i style="height:98.1%"></i><i style="height:95.4%"></i><i style="height:98.8%"></i><i style="height:98.7%"></i><i style="height:100.0%"></i><i style="height:99.7%"></i><i style="height:93.9%"></i><i style="height:88.3%"></i><i style="height:78.2%"></i><i style="height:80.5%"></i><i style="height:79.1%"></i><i style="height:78.5%"></i><i style="height:72.3%"></i><i style="height:77.8%"></i><i style="height:78.0%"></i><i style="height:83.4%"></i><i style="height:84.7%"></i><i style="height:90.0%"></i><i style="height:86.0%"></i><i style="height:78.1%"></i><i style="height:87.5%"></i><i style="height:82.9%"></i><i style="height:79.1%"></i><i style="height:75.9%"></i><i style="height:56.1%"></i><i style="height:61.8%"></i><i style="height:31.5%"></i><i style="height:20.7%"></i><i style="height:16.4%"></i><i style="height:11.5%"></i><i style="height:8.6%"></i></div><input id="frameSlider" aria-label="Frame / 画面帧" type="range" min="1" max="17" step="1" value="1"></div>
+      <time>708 ms</time>
+     </div>
+     <audio id="chunkAudio" preload="none" src="assets/method/chunk.m4a"></audio>
+    </div>
+    <div class="method-text"><small data-zh="17 帧 · 每秒 24 帧">17 frames · 24 fps</small>
+     <h3 data-zh="让口型跟上声音">One shared clock</h3>
+     <p data-zh="YiMu 每次一起生成 17 帧视频和同一时段的声音，约 0.71 秒。每一段都沿用同一份音色参考，还会参考相邻词语，让一句话跨过分段时依然自然。">YiMu generates 17 video frames and their audio together, about 0.71 seconds at a time. Each chunk reuses the voice reference and looks at nearby words to carry the rhythm of a sentence across boundaries.</p>
+     <p data-zh="拖动波形逐帧看口型，或播放这段原声。画面和波形取自办公桌案例的 1.42 至 2.13 秒。">Drag the waveform to inspect the mouth frame by frame, or play the excerpt. The frames and waveform come from 1.42–2.13 seconds in the desk clip.</p>
+     <button class="paper-cta primary method-next"><span data-zh="了解四步生成">See how it trains</span><svg><use href="#next"/></svg></button>
+    </div>
+   </div>
+   <div class="method-stage" role="tabpanel" id="ms2" aria-labelledby="mt2" hidden>
+    <div class="method-media paper-figure">
+     <button class="figureZoom" aria-haspopup="dialog" aria-controls="figBox"><img src="assets/method/figure4.png" loading="lazy" alt="Figure 4. Causal adaptation, ODE sampling and PDMD / 图 4，因果训练、ODE 采样和 PDMD"><span><svg><use href="#expand"/></svg><span data-zh="放大图 4">Expand Fig. 4</span></span></button>
+     <a href="https://arxiv.org/pdf/2612.45409#page=5" target="_blank" rel="noopener"><span data-zh="论文图 4 · 训练与采样">Figure 4 · Training and sampling</span> ↗</a>
+    </div>
+    <div class="method-text"><small>MiniMax-H3 → YiMu v1</small>
+     <h3 data-zh="每段只需四步去噪">Four steps per chunk</h3>
+     <p data-zh="训练先用通用视频，再用标有台词、动作和编辑时间的数字人视频。经过这两轮教师强制训练，原本能同时看前后文的 MiniMax-H3 学会只根据已有片段和当前指令生成下一段。">Two rounds of teacher forcing adapt the bidirectional MiniMax-H3 model to predict the next chunk from earlier ones. It learns first from general videos, then from avatar clips with timed speech, actions and edits.</p>
+     <p data-zh="通过因果 ODE 蒸馏，学生模型学习教师的去噪轨迹。生成时，每段只需四步就能同时得到画面和声音。">Causal ODE distillation teaches a student model to follow the teacher’s denoising trajectory. At inference it produces each audio–video chunk in four steps.</p>
+     <button class="paper-cta primary method-next"><span data-zh="继续看长镜头">Follow the full take</span><svg><use href="#next"/></svg></button>
+    </div>
+   </div>
+   <div class="method-stage" role="tabpanel" id="ms3" aria-labelledby="mt3" hidden>
+    <div class="method-media"><div class="shot-grid"><button data-sec="0"><img alt="" loading="lazy" src="assets/method/desk-0.jpg"><span><svg><use href="#play"/></svg>0:00　<span data-zh="开场">Opening</span></span></button><button data-sec="16"><img alt="" loading="lazy" src="assets/method/desk-16.jpg"><span><svg><use href="#play"/></svg>0:16　<span data-zh="喝水">Drink</span></span></button><button data-sec="31"><img alt="" loading="lazy" src="assets/method/desk-31.jpg"><span><svg><use href="#play"/></svg>0:31　<span data-zh="触控板">Trackpad</span></span></button><button data-sec="48"><img alt="" loading="lazy" src="assets/method/desk-48.jpg"><span><svg><use href="#play"/></svg>0:48　<span data-zh="回应">Reply</span></span></button></div></div>
+    <div class="method-text"><small data-zh="长序列训练 · 分窗监督">Long rollouts · PDMD</small>
+     <h3 data-zh="动作结束后，场景怎么保持？">What stays in the shot?</h3>
+     <p data-zh="连续生成时，前一段的小误差会影响下一段。训练中，学生模型接着自己的结果往下生成。团队用投影分布匹配蒸馏（PDMD）分窗口校正音画，并在窗口之间保留近期上下文。">Small errors can build up as the model reuses its own output. During training, the student generates long sequences. Projected distribution matching distillation (PDMD) guides one window at a time, while recent context carries over.</p>
+     <p data-zh="点开不同时间点，对比杯子放回的位置、人物和背景。论文也提到，编辑过的物体偶尔会恢复原状。">Select a frame and check the mug, the speaker and the room. As the paper notes, edited objects can sometimes revert to an earlier state.</p>
+     <a class="paper-cta primary" href="#features"><span data-zh="查看全部功能">Explore features</span><svg><use href="#next"/></svg></a>
+    </div>
+   </div>
+  </div>
+  <div class="method-foot"><a href="#overview">← <span data-zh="工作介绍与评测">Overview &amp; results</span></a><a href="https://arxiv.org/pdf/2612.45409#page=4" target="_blank" rel="noopener"><span data-zh="论文第 3 节 · 方法">Section 3 · Method</span> ↗</a></div>
+ </div>
+</section>
 <section id="features" class="chapter" aria-labelledby="featureTitle">
  <div class="featureIntro">
-  <div class="eyebrow"><i></i><span data-zh="03　/　功能">03　/　Features</span></div>
+  <div class="eyebrow"><i></i><span data-zh="04　/　功能">04　/　Features</span></div>
   <h2 id="featureTitle" data-zh="YiMu <em>能做什么？</em>">What can <em>YiMu</em> do?</h2>
  </div>
  <div id="choices" role="group" aria-label="Features / 功能"></div>
@@ -416,7 +650,7 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
  </div>
 </section>
 <section id="gallery" class="chapter" aria-labelledby="galleryTitle">
- <div class="eyebrow"><i></i><span data-zh="04　/　案例库">04　/　Gallery</span></div>
+ <div class="eyebrow"><i></i><span data-zh="05　/　案例库">05　/　Gallery</span></div>
  <div class="split">
   <h2 id="galleryTitle" data-zh="看动作，<em>听原声。</em>">See and <em>hear the reply.</em></h2>
   <p data-zh="从一句回答到一分钟的连续互动，每段都保留了角色的中文或英文原声。">From a single reply to a minute of continuous interaction, each scene plays with its original Mandarin or English dialogue.</p>
@@ -428,7 +662,7 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
 </section>
 <section id="demo" class="chapter" aria-labelledby="demoTitle">
  <div class="demoHeading">
-  <div class="eyebrow"><i></i><span data-zh="05　/　实录">05　/　Demo</span></div>
+  <div class="eyebrow"><i></i><span data-zh="06　/　实录">06　/　Demo</span></div>
   <h2 id="demoTitle" data-zh="YiMu <em>实操演示</em>">YiMu <em>in action.</em></h2>
  </div>
  <div class="recordingFrame">
@@ -436,7 +670,40 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
  </div>
 </section>
 </main>
-<footer><div class="wrap"><a href="#film" class="brand"><span class="srOnly">YiMu</span></a><a href="#film"><span data-zh="回到顶部">Back to top</span> ↑</a></div></footer>
+<footer><div class="wrap"><a href="#paper" class="brand"><span class="srOnly">YiMu</span></a><a href="#paper"><span data-zh="回到顶部">Back to top</span> ↑</a></div></footer>
+<dialog class="research-dialog" id="credits" aria-labelledby="teamTitle">
+ <div class="dlg-row"><div class="mini-label"><i></i><span data-zh="作者与机构">Authors &amp; affiliations</span></div><button class="circle" data-close aria-label="Close / 关闭" autofocus><svg><use href="#close"/></svg></button></div>
+ <h2 id="teamTitle" lang="en">YiMu Team <span class="team-lab"><strong>(Celia Large Model Application Lab)</strong></span></h2>
+ <dl class="roles"><div><dt data-zh="项目支持">Project sponsors</dt><dd><span>Rui Liu<sup>1</sup></span> <span>Long Chen<sup>2</sup></span></dd></div><div><dt data-zh="项目负责人">Project leader</dt><dd><span>Yuhao Liu<sup>1</sup></span></dd></div><div><dt data-zh="核心贡献者">Core contributors</dt><dd><span>Yanghao Wang<sup>1,2</sup></span> <span>Hongrui Wang<sup>1,2</sup></span> <span>Dong Liang<sup>1</sup></span> <span>Yiling Kuang<sup>1,3</sup></span> <span>Bowen Dong<sup>1</sup></span> <span>Rongjin Guo<sup>1,4</sup></span> <span>Leung Ka Chun<sup>1</sup></span> <span>Yunqiao Yang<sup>1,3</sup></span> <span>Jiale Yuan<sup>1,3</sup></span> <span>Yuhao Liu<sup>1</sup></span></dd></div><div><dt data-zh="贡献者">Contributors</dt><dd><span>Huankang Guan<sup>1</sup></span> <span>Yuyang He<sup>1</sup></span> <span>Xinyu Fu<sup>1</sup></span> <span>Yang Bo<sup>1</sup></span> <span>Tianyu Huang<sup>1</sup></span> <span>Kien T. Pham<sup>1,2</sup></span> <span>Chenyang Lei<sup>1</sup></span> <span>Suiyun Zhang<sup>1</sup></span></dd></div><div><dt data-zh="通讯作者">Correspondence</dt><dd><span>Yuhao Liu<sup>1</sup></span> <span>Rui Liu<sup>1</sup></span> <span>Long Chen<sup>2</sup></span></dd></div></dl>
+ <div class="affiliations" lang="en"><span><sup>1</sup>Huawei Research</span> <span><sup>2</sup>HKUST</span> <span><sup>3</sup>CUHK</span> <span><sup>4</sup>CityUHK</span></div>
+ <div class="dlg-row bottom">
+  <a href="https://arxiv.org/pdf/2612.45409#page=22" target="_blank" rel="noopener"><span data-zh="查看论文第 22 页">Report · p. 22</span> ↗</a>
+  <button class="paper-cta primary cite-open"><span data-zh="引用论文">Cite this work</span><svg><use href="#next"/></svg></button>
+ </div>
+</dialog>
+<dialog class="research-dialog" id="citeBox" aria-labelledby="citeTitle">
+ <div class="dlg-row"><div class="mini-label"><i></i>arXiv · 2612.45409</div><button class="circle" data-close aria-label="Close / 关闭" autofocus><svg><use href="#close"/></svg></button></div>
+ <h2 id="citeTitle" data-zh="引用 YiMu">Cite YiMu</h2>
+ <pre id="bib" tabindex="0">@misc{wang2026yimudirectavatarreal,
+      title={YiMu: Direct Your Avatar in Real Time with Versatile Control},
+      author={Yanghao Wang and Hongrui Wang and Dong Liang and Yiling Kuang and Bowen Dong and Rongjin Guo and Leung Ka Chun and Yunqiao Yang and Jiale Yuan and Huankang Guan and Yuyang He and Xinyu Fu and Yang Bo and Tianyu Huang and Kien T. Pham and Chenyang Lei and Suiyun Zhang and Yuhao Liu and Rui Liu and Long Chen},
+      year={2026},
+      eprint={2612.45409},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.45409},
+}</pre>
+ <div class="dlg-row bottom">
+  <a href="yimu.bib" download="yimu.bib"><span data-zh="下载 .bib">Download .bib</span> ↓</a>
+  <button class="paper-cta primary" id="copyBib"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2h3"/></svg><span aria-live="polite" data-zh="复制 BibTeX">Copy BibTeX</span></button>
+ </div>
+</dialog>
+<dialog id="figBox" class="research-dialog" aria-labelledby="figTitle">
+ <div class="dlg-row"><strong id="figTitle" data-zh="图 4 · 训练与采样">Fig. 4 · Training and sampling</strong><button class="circle" data-close aria-label="Close / 关闭" autofocus><svg><use href="#close"/></svg></button></div>
+ <div class="figDetail" tabindex="0"><img src="assets/method/figure4.png" loading="lazy" alt="Paper, Figure 4 / 论文图 4"></div>
+ <a href="https://arxiv.org/pdf/2612.45409#page=5" target="_blank" rel="noopener"><span data-zh="在论文中查看">View in paper</span> ↗</a>
+</dialog>
+
 <dialog id="figureViewer" aria-labelledby="figureTitle">
  <div class="zoomBar">
   <span id="figureTitle"></span>

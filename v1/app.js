@@ -57,6 +57,7 @@ function theme(){
 $('#theme').onclick=()=>{const d=html.dataset;d.theme=d.theme==='dark'?'light':'dark';persist('theme',d.theme);theme()};
 $('#language').onclick=()=>{const mark=reportReader.bookmark();cn=!cn;html.lang=cn?'zh':'en';persist('lang',html.lang);render(mark)};
 function play(v){
+ $('#chunkAudio').pause();
  document.querySelectorAll('video').forEach(other=>{if(other!==v&&!other.paused)other.pause()});
  v.play().catch(e=>{
   if(e.name!=='AbortError')v.closest('.movie')?.classList.remove('started');
@@ -83,7 +84,7 @@ for(const type of ['play','pause','ended']){
 const theater=$('#screen'), seek=$('#seek'), popup=$('#chaptersPopup'), sound=$('#sound');
 const qualityPopup=$('#qualityPopup'), qualityToggle=$('#qualityToggle'), qualityOptions=$$('#qualityPopup button');
 const still=$('#filmStill'), filmStatus=$('#filmStatus');
-const take=$('#take'),examples=[example,recording,player,take];
+const take=$('#take'), deskFilm=$('#deskFilm'),examples=[example,recording,player,take,deskFilm];
 const aura=$('#aura'), sides=aura.getContext('2d');
 let inView=feature.getBoundingClientRect().bottom>0, userPaused=false, idleTimer, captions=null;
 feature.controls=false;
@@ -365,13 +366,15 @@ document.addEventListener('keydown',e=>{
  if(e.key.toLowerCase()==='m')toggleSound()
 });
 
-function show(set,key){
+function show(set,key,at=0){
+ $('.dialogFoot .tools').hidden=set.length<2;
  sequence=set;idx=(key+sequence.length)%sequence.length;
  const s=sequence[idx];$('#type').textContent=loc(categories[s.cat])+'   /   '+num(idx+1)+' – '+num(sequence.length);
  $('#clipTitle').textContent=loc(s.title);$('#cueText').textContent=loc(s.cue);
  if(!modal.open)modal.showModal();
  loadScene(player,s);player.muted=false;setCaptions(player,s);
  renderCues($('#clipCues'),player,voiceCues(s.id),true);
+ if(at)player.currentTime=at;
  play(player)
 }
 $('#dismiss').onclick=()=>modal.close();
@@ -382,7 +385,7 @@ document.addEventListener('keydown',e=>{
   menu(false);toggleMenu(false);
   if(!qualityPopup.hidden){toggleQuality(false);qualityToggle.focus({preventScroll:true})}
  }
- if(!modal.open||e.target.tagName==='VIDEO'||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ if(!modal.open||sequence.length<2||e.target.tagName==='VIDEO'||!['ArrowLeft','ArrowRight'].includes(e.key))return;
  e.preventDefault();show(sequence,idx+(e.key==='ArrowLeft'?-1:1))
 });
 function gallery(){
@@ -421,7 +424,7 @@ const abilities=[
   tiles:scenes.filter(s=>s.cat==='characters').map(s=>[s.id,...s.short])}
 ];
 let choice=0, voiceId='bouquet-mixed';
-const sceneById=id=>scenes.find(s=>s.id===id)||{id:'rise',lang:'en'};
+const sceneById=id=>id==='rise'?{id,lang:'en'}:scenes.find(s=>s.id===id);
 function voiceCues(id){
  return voices[id]?.lines.map(([en,zh],i)=>[i*phraseSeconds,en,zh])||[]
 }
@@ -576,6 +579,7 @@ takeCues.addEventListener('click',()=>{takePaused=false});
 figureViewer.addEventListener('close',syncTake);
 
 function renderChapter(){
+ document.dispatchEvent(new CustomEvent('yimu:chapter',{detail:html.dataset.page}));
  switch(html.dataset.page){
   case 'overview':overview();break;
   case 'features':features();break;
@@ -585,7 +589,7 @@ function renderChapter(){
 }
 function render(mark){
  rows.forEach(e=>e.innerHTML=cn?e.dataset.zh:e.dataset.en);
- document.title=loc(['YiMu · Direct your avatar in real time','YiMu · 实时交互数字人']);
+ document.title=loc(['YiMu: Direct Your Avatar in Real Time with Versatile Control','YiMu · 实时交互数字人']);
  renderFilm();
  reportReader.localize(mark);
  if(!html.dataset.page)return;
@@ -605,7 +609,7 @@ let page=pageFromURL(), turning=false, routeVersion=0;
 let animation, gestureLocked=false, lastWheel=0, distance=0, scrollingWithin=0;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function scrolling(){
- $('#bar').classList.toggle('sticky',page!==0);
+ $('#bar').classList.toggle('sticky',html.dataset.page!=='film');
  reportReader.update();
  const range=html.scrollHeight-innerHeight;
  const fraction=range>1?Math.min(1,Math.max(0,scrollY/range)):0;
@@ -623,7 +627,7 @@ function displayPage(index,fromEnd=false,focus=true){
   else b.removeAttribute('aria-current')
  });
  footer.hidden=index!==pages.length-1;
- inView=index===0;
+ inView=html.dataset.page==='film';
  if(inView)mountFilm();
  renderChapter();
  if(!inView){toggleMenu(false);toggleQuality(false)}
@@ -638,7 +642,7 @@ function displayPage(index,fromEnd=false,focus=true){
  scrolling()
 }
 function goPage(index,origin='link'){
- if(index<0||index>=pages.length||modal.open||figureViewer.open)return;
+ if(index<0||index>=pages.length||document.querySelector('dialog[open]'))return;
  menu(false);
  const prev=index<page,forward=origin==='step',hash=buttons[index].hash;
  if(origin!=='history'&&location.hash!==hash){
@@ -675,6 +679,7 @@ document.addEventListener('click',e=>{
  if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
  if(reportReader.has(link.hash)){e.preventDefault();reportReader.go(link.hash);return}
  const to=buttons.findIndex(b=>b.hash===link.hash);
+ if(link.id==='viewGallery'){category='all';more=false}
  if(link.matches('.featureDock .advance')&&abilities[choice].category){
   category=abilities[choice].category;more=false
  }
@@ -684,12 +689,13 @@ document.addEventListener('click',e=>{
 // History traversal still emits popstate even when hashchange is omitted.
 window.addEventListener('popstate',()=>{
  if(modal.open)modal.close();
+ document.querySelector('.research-dialog[open]')?.close();
  if(figureViewer.open)figureViewer.close();
  if(html.dataset.page==='overview'&&reportReader.go(location.hash,false))return;
  goPage(pageFromURL(),'history')
 });
 function ignoreGesture(e){
- return e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||modal.open||figureViewer.open||
+ return e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||document.querySelector('dialog[open]')||
   document.fullscreenElement||document.webkitFullscreenElement||
   e.target.closest?.('#chaptersPopup, #qualityPopup, #nav.open, [contenteditable],textarea,select')
 }

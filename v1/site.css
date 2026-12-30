@@ -290,9 +290,9 @@ dialog video::cue,.movie video::cue{background:#080b14bb;color:white}
  .nowPlaying button{height:31px;width:31px}
  #screen:not(:fullscreen) .nowPlaying{gap:8px}
 }
-/* Five chapters. Tall chapters use the browser's normal document scroller. */
+/* Project and six chapters. Tall chapters use the browser's normal document scroller. */
 @media(scripting:enabled){
- html:not([data-page]) main>section:not(#film),html:not([data-page]) footer{display:none}
+ html:not([data-page]) main>section:not(#paper),html:not([data-page]) footer{display:none}
 }
 html[data-page]{scroll-behavior:auto;overscroll-behavior-y:none}
 html[data-page] main>section[hidden],footer[hidden]{display:none}
