@@ -52,7 +52,7 @@
  const audio=$('#chunkAudio'), slider=$('#frameSlider'), frame=$('#chunkStill'), listen=$('#chunkPlay');
  let step=0, animationId, preloaded=false;
  const bars=$$('.wave i');
- const frameURL=i=>'assets/method/frame-'+num(i)+'.jpg';
+ const frameURL=i=>'assets/method/corgi/frame-'+num(i)+'.jpg';
  function paintFrame(n){
   const i=Math.max(1,Math.min(17,n));
   slider.value=i;
@@ -83,20 +83,20 @@
   audio.play().catch(()=>audioState());
  };
  slider.oninput=()=>{audio.pause();paintFrame(+slider.value)};
- const desk=sceneById('desk');
- deskFilm.onclick=()=>{if(!deskFilm.parentElement.classList.contains('started')) jump(deskFilm,0)};
- const cues=$('#deskCues');
- watchCues(deskFilm,cues);
+ const methodScene=sceneById('corgi');
+ methodFilm.onclick=()=>{if(!methodFilm.parentElement.classList.contains('started')) jump(methodFilm,0)};
+ const cues=$('#methodCues');
+ watchCues(methodFilm,cues);
  function refreshMethod(){
-  if(!deskFilm.hasAttribute('src'))deskFilm.src=file(desk);
-  setCaptions(deskFilm,desk);
-  renderCues(cues,deskFilm,[[0,'Speak','说话'],[13.2,'Take a sip','喝水'],[29.9,'Trackpad','触控板']]);
+  if(!methodFilm.hasAttribute('src'))methodFilm.src=file(methodScene);
+  setCaptions(methodFilm,methodScene);
+  renderCues(cues,methodFilm,[[0,'Patrol','巡逻'],[10.5,'Ask','提问'],[16.17,'Wait','等待'],[31.1,'Reply','回应']]);
   paintFrame(+slider.value);
   audioState();
  }
  function choose(i,focus=false){
   step=(i+tabs.length)%tabs.length;
-  audio.pause();deskFilm.pause();
+  audio.pause();methodFilm.pause();
   tabs.forEach((tab,k)=>{
    const current=k===step;
    tab.tabIndex=current?0:-1;
@@ -120,12 +120,12 @@
   choose(step+1,true);
   if($('#methodTabs').getBoundingClientRect().top<$('#bar').offsetHeight)$('#methodTabs').scrollIntoView({block:'start'});
  });
- $$('.shot-grid button').forEach(b=>b.onclick=()=>show([desk],0,Number(b.dataset.sec)));
+ $$('.shot-grid button').forEach(b=>b.onclick=()=>show([methodScene],0,Number(b.dataset.sec)));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()});
  function chapter(){
   if(html.dataset.page==='paper') labelReel();
   if(html.dataset.page==='method') refreshMethod();
-  else{deskFilm.pause();audio.pause()}
+  else{methodFilm.pause();audio.pause()}
  }
  document.addEventListener('yimu:chapter',chapter);
  chapter();

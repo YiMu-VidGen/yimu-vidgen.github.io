@@ -1,0 +1,185 @@
+WEBVTT
+
+00:00:00.310 --> 00:00:01.680
+雨别停。
+Keep the rain.
+
+00:00:01.780 --> 00:00:03.730
+把他的外套换成金色。
+Turn his jacket gold.
+
+00:00:03.870 --> 00:00:06.160
+再让他聊聊这件新外套。
+Now give him a line about it.
+
+00:00:06.590 --> 00:00:09.400
+这件外套给阴沉的午后添了点亮色。
+That’s a brighter jacket for a grey afternoon.
+
+00:00:09.800 --> 00:00:11.640
+这就是 YiMu。
+This is YiMu.
+
+00:00:11.820 --> 00:00:13.900
+一个实时数字人模型，
+A real-time avatar model
+
+00:00:14.000 --> 00:00:16.660
+让你在故事进行时随时指挥角色。
+you can direct while the scene unfolds.
+
+00:00:17.070 --> 00:00:19.570
+先用一张图设定角色，
+Start with a single image for the character,
+
+00:00:19.680 --> 00:00:21.860
+再用一段参考音频确定音色。
+and a voice sample for the sound.
+
+00:00:22.390 --> 00:00:24.960
+接着，边生成边输入文字指令。
+Then send text cues as you go.
+
+00:00:25.280 --> 00:00:26.430
+比如这一条。
+Here’s one.
+
+00:00:26.660 --> 00:00:28.780
+拿起蓝色杯子。
+Pick up the blue mug.
+
+00:00:29.010 --> 00:00:30.550
+喝一口。
+Take a sip.
+
+00:00:32.020 --> 00:00:35.280
+这个安静的角落提醒我，偶尔也要慢下来。
+This quiet spot is a nice reminder to slow down.
+
+00:00:35.540 --> 00:00:37.760
+现在，操作一下触控板。
+Now, use the trackpad.
+
+00:00:38.010 --> 00:00:39.910
+留意一下那只杯子。
+Keep an eye on that mug.
+
+00:00:40.480 --> 00:00:43.950
+镜头还在继续，怎么临时改剧本？
+So how do you change the script in the middle of a scene?
+
+00:00:44.290 --> 00:00:47.780
+我们把 MiniMax-H3 改造成分段生成的流式模型。
+We adapted MiniMax-H3 to generate short chunks.
+
+00:00:48.000 --> 00:00:50.960
+每一段都接着前面的内容往下生成。
+Each one builds on what came before.
+
+00:00:51.140 --> 00:00:54.260
+每段包含 17 帧画面。
+Each chunk contains 17 frames of video.
+
+00:00:54.480 --> 00:00:57.120
+声音和画面同时生成。
+The sound is generated at the same time.
+
+00:00:57.510 --> 00:00:59.440
+在下一段开始前，
+Before the next chunk begins,
+
+00:00:59.480 --> 00:01:01.350
+你可以发出新的指令。
+you can give a new direction.
+
+00:01:01.480 --> 00:01:04.580
+各段共用一份声音样本，保持音色一致。
+A shared voice sample keeps the voice consistent.
+
+00:01:04.900 --> 00:01:08.670
+模型还会参考前后文，让跨段的语句自然连贯。
+Nearby words help a sentence flow across those boundaries.
+
+00:01:09.030 --> 00:01:12.950
+经过蒸馏，每段只需要四步去噪。
+Distillation cuts the work down to four denoising steps.
+
+00:01:13.540 --> 00:01:17.940
+训练时，模型要接着自己生成的内容往下演。
+During training, the model learns to continue from its own output.
+
+00:01:18.070 --> 00:01:21.560
+这样，它就能学会应对逐渐累积的小误差。
+That helps it handle small errors as they build up.
+
+00:01:22.230 --> 00:01:26.270
+在我们的测试配置下，启动延迟为 900 毫秒。
+In our tests, the stream starts in 900 milliseconds.
+
+00:01:26.580 --> 00:01:29.350
+随后以每秒 24 帧持续输出。
+It runs at 24 frames per second.
+
+00:01:29.980 --> 00:01:33.990
+我们让 6 个模型演绎同一组 50 个一分钟剧本。
+We gave six models the same 50 one-minute scripts.
+
+00:01:34.480 --> 00:01:36.460
+在这 300 条视频的评测中，
+Across 300 videos,
+
+00:01:36.550 --> 00:01:39.550
+YiMu 的 9 项指标全部排名第一，
+YiMu ranked first on all nine metrics,
+
+00:01:39.640 --> 00:01:41.690
+其中两项并列第一。
+including two ties.
+
+00:01:42.210 --> 00:01:44.330
+比如，声音和画面对得有多准？
+Take sound and picture.
+
+00:01:44.520 --> 00:01:48.710
+两者的平均绝对偏移只有 14 毫秒。
+On average, they were just 14 milliseconds apart.
+
+00:01:48.970 --> 00:01:52.600
+排名第二的模型，平均偏移是 62 毫秒。
+For the runner-up, the gap was 62 milliseconds.
+
+00:01:53.320 --> 00:01:54.780
+还记得那只蓝色杯子吗？
+Remember the blue mug?
+
+00:01:55.110 --> 00:01:57.260
+镜头进行到第 50 秒，
+Fifty seconds into the scene,
+
+00:01:57.380 --> 00:01:59.470
+杯子还在他放下的位置。
+it’s right where he left it.
+
+00:02:00.430 --> 00:02:01.920
+慢慢来。
+Take your time.
+
+00:02:02.010 --> 00:02:03.780
+等你准备好了，我就在这儿。
+I’m here when you’re ready.
+
+00:02:04.790 --> 00:02:07.520
+YiMu 由华为研究团队
+YiMu was developed by Huawei Research,
+
+00:02:07.610 --> 00:02:10.880
+与香港三所高校的研究伙伴共同研发。
+together with three university partners in Hong Kong.
+
+00:02:11.360 --> 00:02:15.700
+欢迎查看论文、代码和 LoRA 适配器。
+Explore the paper, the code, and model adapter.
+
+00:02:17.720 --> 00:02:20.480
+下一镜，你会让数字人做什么？
+What would you ask your avatar to do next?

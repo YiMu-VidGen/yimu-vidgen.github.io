@@ -7,7 +7,7 @@
 <meta name="description" content="Explore YiMu v1, a streaming model for interactive avatars. Watch how a text cue changes speech, gestures, objects, and scenes while audio and video play together.">
 <meta name="theme-color" content="#f6f6fb">
 <meta property="og:title" content="YiMu: Direct Your Avatar in Real Time with Versatile Control">
-<meta property="og:description" content="Meet YiMu v1 through the film, an interactive walkthrough, an illustrated guide to the methods and results, eight features, a gallery of talking avatars and an Avatar Studio recording.">
+<meta property="og:description" content="Meet YiMu v1 through the model explainer and showreel, an interactive walkthrough, an illustrated guide to the methods and results, eight features, a gallery of talking avatars and an Avatar Studio recording.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YiMu">
 <meta property="og:image" content="https://yimu-vidgen.github.io/v1/assets/img/yimu-share.png">
@@ -46,15 +46,15 @@ try{const p=new URLSearchParams(location.search),d=document.documentElement
 for(const [k,options] of [['theme',['dark','light']],['lang',['en','zh']]]){const v=p.get(k)||localStorage.getItem('yimu-'+k)||localStorage.getItem('sm-'+k)
 if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
 </script>
-<link rel="stylesheet" href="site.css?v=paper1">
+<link rel="stylesheet" href="site.css?v=films-corgi-1">
 <link rel="stylesheet" href="guide.css?v=guide2">
-<link rel="stylesheet" href="research.css?v=paper1">
-<script src="scenes.js" defer></script>
+<link rel="stylesheet" href="research.css?v=films-corgi-1">
+<script src="scenes.js?v=films-corgi-1" defer></script>
 <script src="guide.js?v=guide2" defer></script>
-<script src="app.js?v=paper1" defer></script>
-<script src="research.js?v=paper1" defer></script>
+<script src="app.js?v=films-corgi-1" defer></script>
+<script src="research.js?v=films-corgi-1" defer></script>
 <script src="xiao-yi.js?v=paper1" defer></script>
-<noscript><style>#filmControls,#sound{display:none!important}</style></noscript>
+<noscript><style>#filmControls,#sound,#filmPicker,#filmPlay{display:none!important}</style></noscript>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -71,6 +71,7 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
 <symbol id="night" viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></symbol>
 <symbol id="fullscreen" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
 <symbol id="restore" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="filmstrip" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M6.5 4v16M17.5 4v16M3 9.3h3m-3 5.4h3m12-5.4h3m-3 5.4h3"/></symbol>
 <symbol id="list" viewBox="0 0 24 24"><path d="M8 5.5h13M8 12h13M8 18.5h13M3 5.5h.5M3 12h.5M3 18.5h.5"/></symbol>
 </svg>
 <header id="bar">
@@ -78,7 +79,7 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
   <a href="#paper" class="brand"><span class="srOnly">YiMu</span></a>
   <nav id="nav" aria-label="Sections">
    <a href="#paper" class="active" data-zh="首页">Home</a>
-   <a href="#film" data-zh="短片">Film</a>
+   <a href="#film" data-zh="短片">Films</a>
    <a href="#overview" data-zh="介绍">Overview</a>
    <a href="#method" data-zh="方法">Method</a>
    <a href="#features" data-zh="功能">Features</a>
@@ -123,7 +124,8 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
     <p class="authors" lang="en"><span>Yanghao Wang<sup>1,2</sup></span> <span>Hongrui Wang<sup>1,2</sup></span> <span>Dong Liang<sup>1</sup></span> <span>Yiling Kuang<sup>1,3</sup></span> <span>Bowen Dong<sup>1</sup></span> <span>Rongjin Guo<sup>1,4</sup></span> <span>Leung Ka Chun<sup>1</sup></span> <span>Yunqiao Yang<sup>1,3</sup></span> <span>Jiale Yuan<sup>1,3</sup></span> <span>Huankang Guan<sup>1</sup></span> <span>Yuyang He<sup>1</sup></span> <span>Xinyu Fu<sup>1</sup></span> <span>Yang Bo<sup>1</sup></span> <span>Tianyu Huang<sup>1</sup></span> <span>Kien T. Pham<sup>1,2</sup></span> <span>Chenyang Lei<sup>1</sup></span> <span>Suiyun Zhang<sup>1</sup></span> <span>Yuhao Liu<sup>1</sup></span> <span>Rui Liu<sup>1</sup></span> <span>Long Chen<sup>2</sup></span></p>
     <div class="affiliations" lang="en"><span><sup>1</sup>Huawei Research</span> <span><sup>2</sup>HKUST</span> <span><sup>3</sup>CUHK</span> <span><sup>4</sup>CityUHK</span></div>
     <div class="paper-ctas">
-     <a class="paper-cta primary" href="#film"><svg><use href="#play"/></svg><span data-zh="观看短片">Watch film</span><time>1:17</time></a>
+     <a class="paper-cta primary watch-film" href="#film"><svg aria-hidden="true"><use href="#play"/></svg><span data-zh="模型讲解">Model explainer</span><time datetime="PT2M24S">2:24</time></a>
+     <a class="paper-cta watch-film" href="#showreel"><svg aria-hidden="true"><use href="#filmstrip"/></svg><span data-zh="效果展示">Showreel</span><time datetime="PT1M17S">1:17</time></a>
      <a class="paper-cta" href="#method"><span data-zh="了解方法">How it works</span><svg><use href="#next"/></svg></a>
      <button class="paper-cta cite-open" aria-haspopup="dialog" aria-controls="citeBox"><svg viewBox="0 0 24 24"><path d="M3 13c0-5 2-8 7-9v3c-2 .5-3 2-3 4h3v8H3zm11 0c0-5 2-8 7-9v3c-2 .5-3 2-3 4h3v8h-7z" fill="currentColor" stroke="none"/></svg><span data-zh="引用">Cite</span></button>
     </div>
@@ -241,11 +243,13 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
    <div class="eyebrow"><i></i><span data-zh="01　/　项目短片">01　/　The film</span></div>
    <p data-zh="用一句话，<br><em>实时</em>指挥数字人。">Direct your avatar<br> in <em>real time.</em></p>
   </div>
+  <div id="filmPicker" role="group" aria-label="Choose a film / 选择短片">
+   <button data-film="explainer" aria-pressed="true" aria-controls="feature"><svg aria-hidden="true"><use href="#audio"/></svg><span data-zh="模型讲解">Model explainer</span><time datetime="PT2M24S">2:24</time></button>
+   <button data-film="showreel" aria-pressed="false" aria-controls="feature"><svg aria-hidden="true"><use href="#filmstrip"/></svg><span data-zh="效果展示">Showreel</span><time datetime="PT1M17S">1:17</time></button>
+  </div>
   <div class="frame">
-   <video id="feature" autoplay loop muted playsinline preload="auto" controls poster="assets/film/cover.webp" data-master="YiMu.mp4" aria-label="YiMu · Film">
-    <track label="English" kind="subtitles" srclang="en" src="assets/media/en.vtt">
-    <track label="中文" kind="subtitles" srclang="zh" src="assets/media/zh.vtt">
-   </video>
+   <video id="feature" playsinline preload="metadata" controls poster="assets/film/explainer/cover.jpg" data-master="YiMu.mp4" aria-label="YiMu · Model explainer"></video>
+   <button id="filmPlay" type="button" aria-controls="feature" aria-label="Play / 播放"><svg aria-hidden="true"><use href="#play"/></svg></button>
    <canvas id="filmStill" hidden aria-hidden="true"></canvas>
    <span id="filmStatus" role="status" hidden></span>
   </div>
@@ -256,14 +260,14 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
     <button id="nextChapter" aria-label="Next chapter / 下一章"><svg><use href="#next"/></svg></button>
    </div>
    <div class="transport">
-    <button class="tool" id="motion" aria-label="Pause / 暂停"><svg><use href="#pause"/></svg></button>
+    <button class="tool" id="motion" aria-label="Play / 播放"><svg><use href="#play"/></svg></button>
     <button class="tool" id="volume" aria-label="Unmute / 开启原声"><svg><use href="#silent"/></svg></button>
     <span id="elapsed">0:00</span>
     <div class="scrub">
      <div class="track"><div id="watched"></div><div id="ticks" aria-hidden="true"></div></div>
-     <input type="range" min="0" max="77" step="0.05" value="0" id="seek" aria-label="Seek / 播放进度">
+     <input type="range" min="0" max="144" step="0.05" value="0" id="seek" aria-label="Seek / 播放进度">
     </div>
-    <span id="total">1:17</span>
+    <span id="total">2:24</span>
     <div class="chapterMenu">
      <button id="chaptersToggle" aria-expanded="false" aria-controls="chaptersPopup"><svg><use href="#list"/></svg><span data-zh="章节">Chapters</span></button>
      <div id="chaptersPopup" hidden>
@@ -280,7 +284,16 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
       <button data-quality="480p"><b>480p</b><span data-zh="省流">Data saver</span><small>10 MB</small></button>
      </div>
     </div>
-    <button id="cc" class="tool" aria-pressed="false" aria-label="Subtitles / 字幕"><span>CC</span></button>
+    <div class="subtitleMenu">
+     <button id="cc" class="tool" aria-expanded="false" aria-controls="subtitlePopup" aria-label="Subtitles / 字幕"><span>CC</span></button>
+     <div id="subtitlePopup" role="group" aria-labelledby="subtitleTitle" hidden>
+      <div id="subtitleTitle" data-zh="字幕">Subtitles</div>
+      <button data-subtitle="dual" data-zh="中英双语">Chinese + English</button>
+      <button data-subtitle="zh" lang="zh">简体中文</button>
+      <button data-subtitle="en" lang="en">English</button>
+      <button data-subtitle="off" data-zh="关闭">Off</button>
+     </div>
+    </div>
     <button id="wide" class="tool" aria-label="Full screen / 全屏"><svg><use href="#fullscreen"/></svg></button>
    </div>
   </div>
@@ -563,7 +576,7 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
   <div class="method-head">
    <div><div class="mini-label"><i></i><span data-zh="03　/　方法">03　/　Method</span></div>
     <h2 id="methodTitle" data-zh="一句指令，<em>如何变成音画？</em>">How does <em>YiMu</em> work?</h2></div>
-   <p data-zh="从开口说话到拿起杯子，跟着同一段视频，看 YiMu 怎么接收指令、同步声音和画面，再把动作延续下去。">Follow a single shot from the first spoken words to a sip of water. See how YiMu responds to new directions and keeps speech and motion in sync.</p>
+   <p data-zh="柯基探长遇到了一个独自出门的面包。跟着这段 37 秒的手绘短片，看 YiMu 怎样让角色开口、停顿、接话。">A corgi in a cap. A suspicious loaf. Follow one 37-second take as YiMu makes the detective speak, pause and pick up the story again.</p>
   </div>
   <div class="walkthrough">
    <div role="tablist" aria-label="Method / 方法" id="methodTabs">
@@ -574,33 +587,33 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
    </div>
    <div class="method-stage" role="tabpanel" id="ms0" aria-labelledby="mt0">
     <div class="method-media">
-     <div class="method-film movie"><video id="deskFilm" controls playsinline preload="none" poster="assets/method/desk-0.jpg" aria-label="Desk sequence / 办公桌案例"></video>
-      <button class="bigPlay" aria-label="Play the desk clip / 播放办公桌案例"><svg><use href="#play"/></svg></button>
+     <div class="method-film movie"><video id="methodFilm" controls playsinline preload="none" poster="assets/method/corgi/shot-0.jpg" aria-label="The runaway loaf / 柯基探长的面包疑案"></video>
+      <button class="bigPlay" aria-label="Play the corgi clip / 播放柯基探长"><svg aria-hidden="true"><use href="#play"/></svg><time datetime="PT37S">0:37</time></button>
      </div>
-     <div class="cueList" id="deskCues"></div>
+     <div class="cueList" id="methodCues"></div>
     </div>
     <div class="method-text">
      <small data-zh="参考图 · 参考音色 · 文字指令">Image · Voice · Text</small>
-     <h3 data-zh="一边说，一边做">A new cue mid-shot</h3>
+     <h3 data-zh="让柯基当一回探长">Give the corgi a case</h3>
      <p data-zh="参考图给出人物和场景，声音样本提供音色。文字指令可以在生成中途改变，指定接下来的台词、动作或画面变化。">A reference image sets the character and scene. A voice sample supplies the timbre. During generation, text directions can change what the avatar says, how it moves and even the scene around it.</p>
-     <p data-zh="“喝口水，再用一下电脑。” 点视频下方的时间点，观察他是怎么回应这句指令的。">Choose a time below the video to see the response to “Take a sip, then use the laptop.”</p>
+     <p data-zh="“你会相信一个独自出门的面包吗？” 点下方的时间点，听探长提问，看它等你回答，再听它怎么接话。">“Would you trust a loaf that travels alone?” Jump to the question, watch the detective wait, then hear the reply.</p>
      <button class="paper-cta primary method-next"><span data-zh="拆开看 17 帧">Inspect 17 frames</span><svg><use href="#next"/></svg></button>
     </div>
    </div>
    <div class="method-stage" role="tabpanel" id="ms1" aria-labelledby="mt1" hidden>
     <div class="method-media scrub-demo">
-     <div class="frame-inspector"><img alt="Speaking at the desk / 办公桌旁说话" id="chunkStill"><output id="frameNumber" for="frameSlider">01 / 17</output></div>
+     <div class="frame-inspector"><img alt="The corgi speaking, close up / 柯基探长说话时的口型特写" id="chunkStill"><output id="frameNumber" for="frameSlider">01 / 17</output></div>
      <div class="audio-strip">
       <button id="chunkPlay" class="circle" aria-label="Play excerpt / 播放片段"><svg><use href="#play"/></svg></button>
-      <div class="peaks"><div aria-hidden="true" class="wave"><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:27.3%"></i><i style="height:30.4%"></i><i style="height:22.7%"></i><i style="height:41.0%"></i><i style="height:61.7%"></i><i style="height:61.9%"></i><i style="height:66.9%"></i><i style="height:71.6%"></i><i style="height:86.1%"></i><i style="height:91.8%"></i><i style="height:95.6%"></i><i style="height:93.1%"></i><i style="height:97.6%"></i><i style="height:99.5%"></i><i style="height:99.4%"></i><i style="height:99.4%"></i><i style="height:99.6%"></i><i style="height:97.3%"></i><i style="height:97.3%"></i><i style="height:92.4%"></i><i style="height:85.3%"></i><i style="height:61.4%"></i><i style="height:58.9%"></i><i style="height:51.5%"></i><i style="height:48.0%"></i><i style="height:55.0%"></i><i style="height:40.2%"></i><i style="height:17.6%"></i><i style="height:15.1%"></i><i style="height:13.5%"></i><i style="height:8.9%"></i><i style="height:5.8%"></i><i style="height:8.4%"></i><i style="height:13.0%"></i><i style="height:16.0%"></i><i style="height:17.2%"></i><i style="height:23.6%"></i><i style="height:20.1%"></i><i style="height:18.0%"></i><i style="height:16.2%"></i><i style="height:10.5%"></i><i style="height:21.6%"></i><i style="height:40.3%"></i><i style="height:50.9%"></i><i style="height:59.7%"></i><i style="height:56.4%"></i><i style="height:53.0%"></i><i style="height:51.8%"></i><i style="height:57.1%"></i><i style="height:69.1%"></i><i style="height:77.0%"></i><i style="height:77.4%"></i><i style="height:79.9%"></i><i style="height:71.1%"></i><i style="height:51.1%"></i><i style="height:38.9%"></i><i style="height:30.3%"></i><i style="height:18.2%"></i><i style="height:16.5%"></i><i style="height:11.2%"></i><i style="height:6.9%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.5%"></i><i style="height:9.4%"></i><i style="height:9.4%"></i><i style="height:12.2%"></i><i style="height:11.3%"></i><i style="height:14.2%"></i><i style="height:26.8%"></i><i style="height:48.9%"></i><i style="height:58.0%"></i><i style="height:96.5%"></i><i style="height:86.5%"></i><i style="height:90.9%"></i><i style="height:84.2%"></i><i style="height:93.9%"></i><i style="height:91.1%"></i><i style="height:92.9%"></i><i style="height:84.5%"></i><i style="height:86.2%"></i><i style="height:90.9%"></i><i style="height:93.2%"></i><i style="height:92.8%"></i><i style="height:83.4%"></i><i style="height:88.9%"></i><i style="height:81.1%"></i><i style="height:83.0%"></i><i style="height:83.5%"></i><i style="height:81.0%"></i><i style="height:86.3%"></i><i style="height:80.3%"></i><i style="height:88.6%"></i><i style="height:94.0%"></i><i style="height:94.1%"></i><i style="height:94.3%"></i><i style="height:97.2%"></i><i style="height:98.1%"></i><i style="height:95.4%"></i><i style="height:98.8%"></i><i style="height:98.7%"></i><i style="height:100.0%"></i><i style="height:99.7%"></i><i style="height:93.9%"></i><i style="height:88.3%"></i><i style="height:78.2%"></i><i style="height:80.5%"></i><i style="height:79.1%"></i><i style="height:78.5%"></i><i style="height:72.3%"></i><i style="height:77.8%"></i><i style="height:78.0%"></i><i style="height:83.4%"></i><i style="height:84.7%"></i><i style="height:90.0%"></i><i style="height:86.0%"></i><i style="height:78.1%"></i><i style="height:87.5%"></i><i style="height:82.9%"></i><i style="height:79.1%"></i><i style="height:75.9%"></i><i style="height:56.1%"></i><i style="height:61.8%"></i><i style="height:31.5%"></i><i style="height:20.7%"></i><i style="height:16.4%"></i><i style="height:11.5%"></i><i style="height:8.6%"></i></div><input id="frameSlider" aria-label="Frame / 画面帧" type="range" min="1" max="17" step="1" value="1"></div>
+      <div class="peaks"><div aria-hidden="true" class="wave"><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:5.0%"></i><i style="height:9.2%"></i><i style="height:10.2%"></i><i style="height:9.1%"></i><i style="height:18.7%"></i><i style="height:47.8%"></i><i style="height:60.4%"></i><i style="height:70.2%"></i><i style="height:64.0%"></i><i style="height:71.1%"></i><i style="height:51.4%"></i><i style="height:71.6%"></i><i style="height:65.8%"></i><i style="height:65.0%"></i><i style="height:73.7%"></i><i style="height:60.3%"></i><i style="height:68.3%"></i><i style="height:73.0%"></i><i style="height:67.6%"></i><i style="height:59.6%"></i><i style="height:12.3%"></i><i style="height:13.7%"></i><i style="height:41.5%"></i><i style="height:34.9%"></i><i style="height:77.9%"></i><i style="height:55.8%"></i><i style="height:79.1%"></i><i style="height:77.2%"></i><i style="height:55.3%"></i><i style="height:76.5%"></i><i style="height:56.2%"></i><i style="height:77.8%"></i><i style="height:55.2%"></i><i style="height:76.5%"></i><i style="height:76.5%"></i><i style="height:57.1%"></i><i style="height:78.9%"></i><i style="height:52.1%"></i><i style="height:66.9%"></i><i style="height:61.9%"></i><i style="height:88.2%"></i><i style="height:69.5%"></i><i style="height:92.6%"></i><i style="height:66.5%"></i><i style="height:94.4%"></i><i style="height:85.9%"></i><i style="height:84.3%"></i><i style="height:89.1%"></i><i style="height:80.0%"></i><i style="height:92.2%"></i><i style="height:77.4%"></i><i style="height:97.0%"></i><i style="height:60.9%"></i><i style="height:90.3%"></i><i style="height:66.1%"></i><i style="height:70.0%"></i><i style="height:50.6%"></i><i style="height:54.0%"></i><i style="height:38.0%"></i><i style="height:42.0%"></i><i style="height:26.2%"></i><i style="height:28.5%"></i><i style="height:17.6%"></i><i style="height:14.3%"></i><i style="height:11.0%"></i><i style="height:10.7%"></i><i style="height:58.1%"></i><i style="height:67.7%"></i><i style="height:27.8%"></i><i style="height:19.8%"></i><i style="height:53.6%"></i><i style="height:63.9%"></i><i style="height:89.0%"></i><i style="height:90.3%"></i><i style="height:99.0%"></i><i style="height:80.6%"></i><i style="height:85.0%"></i><i style="height:87.3%"></i><i style="height:73.9%"></i><i style="height:95.3%"></i><i style="height:79.8%"></i><i style="height:93.2%"></i><i style="height:87.9%"></i><i style="height:80.3%"></i><i style="height:95.9%"></i><i style="height:83.0%"></i><i style="height:88.5%"></i><i style="height:92.7%"></i><i style="height:81.1%"></i><i style="height:89.6%"></i><i style="height:84.1%"></i><i style="height:78.4%"></i><i style="height:83.4%"></i><i style="height:80.9%"></i><i style="height:71.4%"></i><i style="height:85.0%"></i><i style="height:82.3%"></i><i style="height:73.4%"></i><i style="height:87.9%"></i><i style="height:88.1%"></i><i style="height:77.2%"></i><i style="height:81.1%"></i><i style="height:76.3%"></i><i style="height:49.5%"></i><i style="height:46.1%"></i><i style="height:34.1%"></i><i style="height:47.2%"></i><i style="height:34.8%"></i><i style="height:36.7%"></i><i style="height:35.7%"></i><i style="height:31.7%"></i><i style="height:79.7%"></i><i style="height:61.4%"></i><i style="height:87.6%"></i><i style="height:78.7%"></i><i style="height:81.3%"></i><i style="height:84.1%"></i></div><input id="frameSlider" aria-label="Frame / 画面帧" type="range" min="1" max="17" step="1" value="1"></div>
       <time>708 ms</time>
      </div>
-     <audio id="chunkAudio" preload="none" src="assets/method/chunk.m4a"></audio>
+     <audio id="chunkAudio" preload="none" src="assets/method/corgi/chunk.m4a"></audio>
     </div>
     <div class="method-text"><small data-zh="17 帧 · 每秒 24 帧">17 frames · 24 fps</small>
      <h3 data-zh="让口型跟上声音">One shared clock</h3>
      <p data-zh="YiMu 每次一起生成 17 帧视频和同一时段的声音，约 0.71 秒。每一段都沿用同一份音色参考，还会参考相邻词语，让一句话跨过分段时依然自然。">YiMu generates 17 video frames and their audio together, about 0.71 seconds at a time. Each chunk reuses the voice reference and looks at nearby words to carry the rhythm of a sentence across boundaries.</p>
-     <p data-zh="拖动波形逐帧看口型，或播放这段原声。画面和波形取自办公桌案例的 1.42 至 2.13 秒。">Drag the waveform to inspect the mouth frame by frame, or play the excerpt. The frames and waveform come from 1.42–2.13 seconds in the desk clip.</p>
+     <p data-zh="播放原声，再拖动波形，对比第 2、7、13 帧的嘴型。特写和声音都取自短片的 0.71 至 1.42 秒。">Play the clip, then drag the waveform to compare the mouth at frames 2, 7 and 13. The close-up and audio both come from 0.71–1.42 s of the original take.</p>
      <button class="paper-cta primary method-next"><span data-zh="了解四步生成">See how it trains</span><svg><use href="#next"/></svg></button>
     </div>
    </div>
@@ -617,11 +630,11 @@ if(options.includes(v))k==='lang'?d.lang=v:d.dataset.theme=v}}catch{}
     </div>
    </div>
    <div class="method-stage" role="tabpanel" id="ms3" aria-labelledby="mt3" hidden>
-    <div class="method-media"><div class="shot-grid"><button data-sec="0"><img alt="" loading="lazy" src="assets/method/desk-0.jpg"><span><svg><use href="#play"/></svg>0:00　<span data-zh="开场">Opening</span></span></button><button data-sec="16"><img alt="" loading="lazy" src="assets/method/desk-16.jpg"><span><svg><use href="#play"/></svg>0:16　<span data-zh="喝水">Drink</span></span></button><button data-sec="31"><img alt="" loading="lazy" src="assets/method/desk-31.jpg"><span><svg><use href="#play"/></svg>0:31　<span data-zh="触控板">Trackpad</span></span></button><button data-sec="48"><img alt="" loading="lazy" src="assets/method/desk-48.jpg"><span><svg><use href="#play"/></svg>0:48　<span data-zh="回应">Reply</span></span></button></div></div>
+    <div class="method-media"><div class="shot-grid"><button data-sec="0"><img alt="" loading="lazy" src="assets/method/corgi/shot-0.jpg"><span><svg><use href="#play"/></svg>0:00　<span data-zh="开场">Opening</span></span></button><button data-sec="11"><img alt="" loading="lazy" src="assets/method/corgi/shot-11.jpg"><span><svg><use href="#play"/></svg>0:11　<span data-zh="提问">Question</span></span></button><button data-sec="19"><img alt="" loading="lazy" src="assets/method/corgi/shot-19.jpg"><span><svg><use href="#play"/></svg>0:19　<span data-zh="等待">Waiting</span></span></button><button data-sec="34"><img alt="" loading="lazy" src="assets/method/corgi/shot-34.jpg"><span><svg><use href="#play"/></svg>0:34　<span data-zh="回应">Reply</span></span></button></div></div>
     <div class="method-text"><small data-zh="长序列训练 · 分窗监督">Long rollouts · PDMD</small>
-     <h3 data-zh="动作结束后，场景怎么保持？">What stays in the shot?</h3>
+     <h3 data-zh="停顿过后，还是同一幕吗？">What stays in the shot?</h3>
      <p data-zh="连续生成时，前一段的小误差会影响下一段。训练中，学生模型接着自己的结果往下生成。团队用投影分布匹配蒸馏（PDMD）分窗口校正音画，并在窗口之间保留近期上下文。">Small errors can build up as the model reuses its own output. During training, the student generates long sequences. Projected distribution matching distillation (PDMD) guides one window at a time, while recent context carries over.</p>
-     <p data-zh="点开不同时间点，对比杯子放回的位置、人物和背景。论文也提到，编辑过的物体偶尔会恢复原状。">Select a frame and check the mug, the speaker and the room. As the paper notes, edited objects can sometimes revert to an earlier state.</p>
+     <p data-zh="点开四个时刻，看看帽檐、面包和远处的屋顶。探长停下来等你回答，再接着说时，这些细节还在吗？">Compare the cap, the loaf and the village rooftops at four points in the shot. What changes as the detective waits and then speaks again?</p>
      <a class="paper-cta primary" href="#features"><span data-zh="查看全部功能">Explore features</span><svg><use href="#next"/></svg></a>
     </div>
    </div>

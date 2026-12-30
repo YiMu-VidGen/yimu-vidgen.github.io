@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.310 --> 00:00:01.680
+Keep the rain.
+
+00:00:01.780 --> 00:00:03.730
+Turn his jacket gold.
+
+00:00:03.870 --> 00:00:06.160
+Now give him a line about it.
+
+00:00:06.590 --> 00:00:09.400
+That’s a brighter jacket for a grey afternoon.
+
+00:00:09.800 --> 00:00:11.640
+This is YiMu.
+
+00:00:11.820 --> 00:00:13.900
+A real-time avatar model
+
+00:00:14.000 --> 00:00:16.660
+you can direct while the scene unfolds.
+
+00:00:17.070 --> 00:00:19.570
+Start with a single image for the character,
+
+00:00:19.680 --> 00:00:21.860
+and a voice sample for the sound.
+
+00:00:22.390 --> 00:00:24.960
+Then send text cues as you go.
+
+00:00:25.280 --> 00:00:26.430
+Here’s one.
+
+00:00:26.660 --> 00:00:28.780
+Pick up the blue mug.
+
+00:00:29.010 --> 00:00:30.550
+Take a sip.
+
+00:00:32.020 --> 00:00:35.280
+This quiet spot is a nice reminder to slow down.
+
+00:00:35.540 --> 00:00:37.760
+Now, use the trackpad.
+
+00:00:38.010 --> 00:00:39.910
+Keep an eye on that mug.
+
+00:00:40.480 --> 00:00:43.950
+So how do you change the script in the middle of a scene?
+
+00:00:44.290 --> 00:00:47.780
+We adapted MiniMax-H3 to generate short chunks.
+
+00:00:48.000 --> 00:00:50.960
+Each one builds on what came before.
+
+00:00:51.140 --> 00:00:54.260
+Each chunk contains 17 frames of video.
+
+00:00:54.480 --> 00:00:57.120
+The sound is generated at the same time.
+
+00:00:57.510 --> 00:00:59.440
+Before the next chunk begins,
+
+00:00:59.480 --> 00:01:01.350
+you can give a new direction.
+
+00:01:01.480 --> 00:01:04.580
+A shared voice sample keeps the voice consistent.
+
+00:01:04.900 --> 00:01:08.670
+Nearby words help a sentence flow across those boundaries.
+
+00:01:09.030 --> 00:01:12.950
+Distillation cuts the work down to four denoising steps.
+
+00:01:13.540 --> 00:01:17.940
+During training, the model learns to continue from its own output.
+
+00:01:18.070 --> 00:01:21.560
+That helps it handle small errors as they build up.
+
+00:01:22.230 --> 00:01:26.270
+In our tests, the stream starts in 900 milliseconds.
+
+00:01:26.580 --> 00:01:29.350
+It runs at 24 frames per second.
+
+00:01:29.980 --> 00:01:33.990
+We gave six models the same 50 one-minute scripts.
+
+00:01:34.480 --> 00:01:36.460
+Across 300 videos,
+
+00:01:36.550 --> 00:01:39.550
+YiMu ranked first on all nine metrics,
+
+00:01:39.640 --> 00:01:41.690
+including two ties.
+
+00:01:42.210 --> 00:01:44.330
+Take sound and picture.
+
+00:01:44.520 --> 00:01:48.710
+On average, they were just 14 milliseconds apart.
+
+00:01:48.970 --> 00:01:52.600
+For the runner-up, the gap was 62 milliseconds.
+
+00:01:53.320 --> 00:01:54.780
+Remember the blue mug?
+
+00:01:55.110 --> 00:01:57.260
+Fifty seconds into the scene,
+
+00:01:57.380 --> 00:01:59.470
+it’s right where he left it.
+
+00:02:00.430 --> 00:02:01.920
+Take your time.
+
+00:02:02.010 --> 00:02:03.780
+I’m here when you’re ready.
+
+00:02:04.790 --> 00:02:07.520
+YiMu was developed by Huawei Research,
+
+00:02:07.610 --> 00:02:10.880
+together with three university partners in Hong Kong.
+
+00:02:11.360 --> 00:02:15.700
+Explore the paper, the code, and model adapter.
+
+00:02:17.720 --> 00:02:20.480
+What would you ask your avatar to do next?

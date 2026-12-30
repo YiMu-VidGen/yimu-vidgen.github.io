@@ -40,7 +40,23 @@ const scenes = [
  ['orchid','zh','style','move','','','Inside the glasshouse','温室里的兰花','Show me how the orchid is growing.','指给我看这盆兰花长得怎么样。']
 ].map(([id,lang,style,cat,en,zh,t,z,p,q])=>({id,lang,style,cat,short:[en,zh],title:[t,z],cue:[p,q]}));
 const galleryOrder=["aquarium", "corgi", "desk", "bouquet-mixed", "ink", "ochre", "denim", "red-panda", "vinyl", "scarf", "market", "peach", "stones", "raincloud", "carriage", "clay", "stretch", "orchid", "bouquet-female", "sleeve", "library", "kitchen", "peak", "coast", "dig", "piano", "set", "glass", "science", "loom", "spool", "mat", "stars", "notes"];
-const chapters=[[0,'Dialogue','对话'],[11.5,'Interaction','物体交互'],[20.5,'Motion','肢体动作'],[24.25,'Voice','音色'],[33.5,'Live editing','实时编辑'],[49,'Styles','多种画风'],[54,'Beyond human avatars','动物与卡通'],[58,'Long streams','长程生成']];
+const explainerChapters=[
+  [0,"Keep the rain","雨廊换装"],
+  [9.458,"YiMu v1","实时指挥数字人"],
+  [17,"Image, voice and cues","输入与控制"],
+  [25,"The blue mug","蓝杯与触控板"],
+  [40,"Inside the stream","流式生成"],
+  [51,"17 frames","音画联合生成"],
+  [61.375,"Voice and context","音色与语境"],
+  [69,"Distillation and PDMD","四步去噪与长程训练"],
+  [82,"Runtime","实时性能"],
+  [90,"Evaluation","九项评测"],
+  [102,"A/V sync","音画同步"],
+  [113,"The mug, revisited","回到蓝杯"],
+  [124,"Team","研究团队"],
+  [131.5,"Explore YiMu","论文与代码"]
+];
+const showreelChapters=[[0,'Dialogue','对话'],[11.5,'Interaction','物体交互'],[20.5,'Motion','肢体动作'],[24.25,'Voice','音色'],[33.5,'Live editing','实时编辑'],[49,'Styles','多种画风'],[54,'Beyond human avatars','动物与卡通'],[58,'Long streams','长程生成']];
 // Each take has four contiguous 51-frame phrases at 24 fps. The controls
 // and the caption tracks both start at the original edit points.
 const phraseSeconds=51/24;
